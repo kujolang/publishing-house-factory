@@ -61,6 +61,18 @@ class Contracts(unittest.TestCase):
                 write(checkout/'untracked.txt','dirty')
                 self.assertFalse(factory.dependency_checks()[0]['ok'])
 
+    def test_structured_write_preserves_format_and_discards_partial_encoding(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'record.json'
+            value={'text':['江 café \n' * 8000, {'a': True, 'b': None, 'c': 123}]}
+            expected=(json.dumps(value,indent=2,ensure_ascii=False)+'\n').encode('utf-8')
+            write(path,value)
+            self.assertEqual(path.read_bytes(),expected)
+            with self.assertRaises(TypeError):
+                write(path,[value,object()])
+            self.assertEqual(path.read_bytes(),expected)
+            self.assertEqual(list(path.parent.iterdir()),[path])
+
     def test_path_escape(self):
         with tempfile.TemporaryDirectory() as d:
             for p in ['../secret','/etc/passwd','a/../../b']:

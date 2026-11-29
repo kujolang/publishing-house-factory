@@ -85,16 +85,15 @@ def digest(path):
 def write(p, value):
     p = Path(p)
     p.parent.mkdir(parents=True, exist_ok=True)
-    if isinstance(value, bytes):
-        raw = value
-    elif isinstance(value, str):
-        raw = value.encode('utf-8')
-    else:
-        raw = (json.dumps(value, indent=2, ensure_ascii=False) + '\n').encode('utf-8')
     fd, tmp = tempfile.mkstemp(dir=p.parent, prefix='.write-')
     try:
-        with os.fdopen(fd, 'wb') as f:
-            f.write(raw)
+        if isinstance(value, (bytes, str)):
+            with os.fdopen(fd, 'wb') as f:
+                f.write(value.encode('utf-8') if isinstance(value, str) else value)
+        else:
+            with os.fdopen(fd, 'w', encoding='utf-8', newline='\n') as f:
+                json.dump(value, f, indent=2, ensure_ascii=False)
+                f.write('\n')
         os.replace(tmp, p)
     finally:
         if Path(tmp).exists():
