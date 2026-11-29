@@ -72,8 +72,12 @@ def dependency_checks():
         try:
             if p.is_symlink() or DEPS.is_symlink():
                 raise ValueError('Dependency directories must be plain checkouts')
-            root=subprocess.check_output(['git','-C',str(p),'rev-parse','--show-toplevel'],text=True,stderr=subprocess.DEVNULL,timeout=30).strip()
-            head=subprocess.check_output(['git','-C',str(p),'rev-parse','HEAD'],text=True,stderr=subprocess.DEVNULL,timeout=30).strip()
+            identity=subprocess.check_output(
+                ['git','-C',str(p),'rev-parse','--show-toplevel','HEAD'],
+                text=True,stderr=subprocess.DEVNULL,timeout=30,
+            )
+            root,head=identity.rstrip('\n').rsplit('\n',1)
+            root,head=root.strip(),head.strip()
             dirty=subprocess.check_output(['git','-C',str(p),'status','--porcelain','--untracked-files=all'],text=True,timeout=30).strip()
             ok=Path(root).resolve()==p.resolve() and head==s['commit'] and not dirty
         except (OSError,ValueError,subprocess.SubprocessError): ok=False

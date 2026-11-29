@@ -1,12 +1,14 @@
 import json
 from pathlib import Path
 import sys
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import Mock, patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 from common import confined,digest,write,verify_package
 from editorial import validate_claims,validate_document,validate_schema,DOCUMENT,preview
+import factory
 from factory import run_phases, validate_brief
 
 class Contracts(unittest.TestCase):
@@ -30,6 +32,34 @@ class Contracts(unittest.TestCase):
                 self.assertEqual(run_phases(run,operator)['status'],'blocked')
             sleep.assert_called_once_with(0.25)
             self.assertEqual(operator.tick.call_count,2)
+
+    def test_dependency_identity_and_status_reject_wrong_nested_or_dirty_checkouts(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            deps=root/'deps'
+            checkout=deps/'canonical'
+            checkout.mkdir(parents=True)
+
+            def git(*args):
+                return subprocess.check_output(['git','-C',str(checkout),*args],text=True,stderr=subprocess.DEVNULL).strip()
+
+            git('init','-q')
+            git('-c','user.name=Fixture','-c','user.email=fixture@example.invalid',
+                '-c','commit.gpgsign=false','commit','--allow-empty','-qm','fixture')
+            commit=git('rev-parse','HEAD')
+            nested=checkout/'nested'
+            nested.mkdir()
+            lock={'repositories':{'canonical':{'commit':commit},'canonical/nested':{'commit':commit}}}
+            write(root/'sources.lock.json',lock)
+            with patch.object(factory,'ROOT',root), patch.object(factory,'DEPS',deps):
+                self.assertEqual([row['ok'] for row in factory.dependency_checks()],[True,False])
+                lock['repositories']['canonical']['commit']='0'*40
+                write(root/'sources.lock.json',lock)
+                self.assertFalse(factory.dependency_checks()[0]['ok'])
+                lock['repositories']['canonical']['commit']=commit
+                write(root/'sources.lock.json',lock)
+                write(checkout/'untracked.txt','dirty')
+                self.assertFalse(factory.dependency_checks()[0]['ok'])
 
     def test_path_escape(self):
         with tempfile.TemporaryDirectory() as d:
