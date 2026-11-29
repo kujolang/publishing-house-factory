@@ -107,13 +107,31 @@ class Integration(unittest.TestCase):
         self.assertIn('disabled',json.loads(p.stdout)['error'])
 
     def test_cached_phase_rejects_changed_artifact(self):
-        output=write(self.root/'output/article.md','before')
-        receipt_file=write(self.root/'phases/primary-piece.json',{'outputs':[{'path':'output/article.md','sha256':digest(output)}]})
-        request={'schema_name':'publishing-house.phase-request','schema_version':'1.0.0','state_root':str(self.root),'phase':'asset-production','item':{'id':'campaign','receipts':[{'artifact':str(receipt_file),'sha256':digest(receipt_file)}]}}
+        output=write(self.root/'output/article-v1.md','before')
+        receipt_file=write(self.root/'phases/primary-piece.json',{'phase':'primary-piece','outputs':[{'path':'output/article-v1.md','sha256':digest(output)}]})
+        request={'schema_name':'publishing-house.phase-request','schema_version':'1.0.0','state_root':str(self.root),'phase':'asset-production','item':{'id':'campaign','receipts':[{'phase':'primary-piece','artifact':str(receipt_file),'sha256':digest(receipt_file)}]}}
         output.write_text('after')
         p=subprocess.run([str(ROOT/'bin/phase-adapter')],input=json.dumps(request),text=True,capture_output=True)
         self.assertNotEqual(p.returncode,0)
         self.assertIn('Prior output changed',json.loads(p.stdout)['error'])
+
+    def test_cached_phase_requires_correct_identity_and_complete_outputs(self):
+        state=self.state()
+        article=write(state/'output/article-v1.md','retained draft')
+        artifact=state/'phases/primary-piece.json'
+        request={'schema_name':'publishing-house.phase-request','schema_version':'1.0.0',
+                 'state_root':str(state),'phase':'primary-piece','item':{'id':'campaign','receipts':[]}}
+        output={'path':'output/article-v1.md','sha256':digest(article)}
+        for phase, outputs in [('asset-production',[output]),('primary-piece',[]),('primary-piece',[output,output])]:
+            with self.subTest(phase=phase,outputs=len(outputs)):
+                write(artifact,{'phase':phase,'result':{},'outputs':outputs})
+                p=subprocess.run([str(ROOT/'bin/phase-adapter')],input=json.dumps(request),text=True,capture_output=True)
+                self.assertNotEqual(p.returncode,0)
+                self.assertRegex(json.loads(p.stdout)['error'],'Cached phase (identity|output inventory) mismatch')
+        write(artifact,{'phase':'primary-piece','result':{},'outputs':[output]})
+        p=subprocess.run([str(ROOT/'bin/phase-adapter')],input=json.dumps(request),text=True,capture_output=True)
+        self.assertEqual(p.returncode,0,p.stdout)
+        self.assertEqual(json.loads(p.stdout)['data']['sha256'],digest(artifact))
 
     def test_review_cannot_pass_with_blocking_findings(self):
         review={'verdict':'pass','findings':['Unsupported universal claim'],'dimensions':{d:'ADEQUATE' for d in DIMENSIONS}}

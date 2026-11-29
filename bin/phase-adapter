@@ -6,8 +6,32 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 import hashlib
 import json,time
-from common import read,write,digest,confined,verify_package,read_bytes
+from common import write,digest,confined,verify_package,read_bytes
 from editorial import perform,campaign_inputs
+PHASE_OUTPUTS = {
+    'commissioning': [],
+    'evidence-dossier': [],
+    'primary-piece': ['output/article-v1.md'],
+    'asset-production': [],
+    'editorial-review': ['output/article.md', 'output/article.json'],
+    'adaptation': [],
+    'format-production': ['output/package.json', 'output/newsletter.md', 'output/social.md', 'output/landing.html'],
+}
+
+
+def validate_outputs(state, payload, phase, label):
+    record = json.loads(payload)
+    if not isinstance(record, dict) or record.get('phase') != phase:
+        raise ValueError(label + ' phase identity mismatch')
+    outputs = record.get('outputs')
+    if (not isinstance(outputs, list) or any(not isinstance(entry, dict) for entry in outputs) or
+            [entry.get('path') for entry in outputs] != PHASE_OUTPUTS[phase]):
+        raise ValueError(label + ' phase output inventory mismatch')
+    for entry in outputs:
+        if digest(confined(state, entry['path'])) != entry.get('sha256'):
+            raise ValueError('Prior output changed' if label == 'Prior' else 'Cached phase output changed')
+
+
 try:
     raw=sys.stdin.buffer.read(2_000_001)
     if len(raw)>2_000_000:
@@ -16,7 +40,7 @@ try:
     if request['schema_name']!='publishing-house.phase-request' or request['schema_version']!='1.0.0':
         raise ValueError('Unsupported phase request')
     phase=request['phase']
-    if phase not in ['commissioning','evidence-dossier','primary-piece','asset-production','editorial-review','adaptation','format-production']:
+    if phase not in PHASE_OUTPUTS:
         raise ValueError('Publication phases are disabled')
     raw_state=Path(request['state_root'])
     state=raw_state.resolve()
@@ -40,25 +64,23 @@ try:
         payload=read_bytes(p,8*1024*1024)
         if hashlib.sha256(payload).hexdigest()!=receipt['sha256']:
             raise ValueError('Prior phase artifact changed')
-        for entry in json.loads(payload).get('outputs',[]):
-            if digest(confined(state,entry['path']))!=entry['sha256']:
-                raise ValueError('Prior output changed')
+        prior_phase=receipt.get('phase')
+        if prior_phase not in PHASE_OUTPUTS or relative.as_posix()!=f'phases/{prior_phase}.json':
+            raise ValueError('Prior phase identity mismatch')
+        validate_outputs(state,payload,prior_phase,'Prior')
     artifact=confined(state,f'phases/{phase}.json')
     if artifact.exists():
         campaign_inputs(state)
-        result=read(artifact)
-        for entry in result.get('outputs',[]):
-            if digest(confined(state,entry['path']))!=entry['sha256']:
-                raise ValueError('Cached phase output changed')
+        payload=read_bytes(artifact,8*1024*1024)
+        validate_outputs(state,payload,phase,'Cached')
         if phase=='format-production': verify_package(state)
+        artifact_checksum=hashlib.sha256(payload).hexdigest()
     else:
         result=perform(request)
-        # Keep phase-specific immutable outputs; later stages never replace these files.
-        paths=[]
-        mapping={'primary-piece':['output/article-v1.md'],'editorial-review':['output/article.md','output/article.json'],'adaptation':[],'format-production':['output/package.json','output/newsletter.md','output/social.md','output/landing.html']}
-        for name in mapping.get(phase,[]): paths.append({'path':name,'sha256':digest(state/name)})
+        paths=[{'path':name,'sha256':digest(state/name)} for name in PHASE_OUTPUTS[phase]]
         write(artifact,{'phase':phase,'result':result,'durationSeconds':round(time.monotonic()-started,3),'outputs':paths})
-    print(json.dumps({'ok':True,'data':{'schema_name':'publishing-house.phase-receipt','schema_version':'1.0.0','item_id':request['item']['id'],'phase':phase,'artifact':str(artifact),'sha256':digest(artifact),'external_effect':False}}))
+        artifact_checksum=digest(artifact)
+    print(json.dumps({'ok':True,'data':{'schema_name':'publishing-house.phase-receipt','schema_version':'1.0.0','item_id':request['item']['id'],'phase':phase,'artifact':str(artifact),'sha256':artifact_checksum,'external_effect':False}}))
 except Exception as e:
     if 'state' in locals() and (state/'factory.json').is_file() and os.environ.get('PUBLISHING_FACTORY_RUN_ROOT')==str(state):
         import uuid
