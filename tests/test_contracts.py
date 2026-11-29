@@ -78,6 +78,19 @@ class Contracts(unittest.TestCase):
             p.write_text('changed')
             with self.assertRaisesRegex(ValueError,'drift'):verify_package(root)
 
+    def test_unlisted_package_artifact_is_rejected_without_hashing_it(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            article=write(root/'output/article.md','reviewed')
+            write(root/'output/package.json',{'schema':'kujo.publishing-house-factory.package/v1',
+                  'files':[{'path':'output/article.md','sha256':digest(article)}]})
+            extra=write(root/'input/unlisted.bin',b'not retained in the manifest')
+            with patch('common.fingerprint',side_effect=AssertionError('unexpected artifact read')):
+                with self.assertRaisesRegex(ValueError,'unexpected retained files'):
+                    verify_package(root)
+            extra.unlink()
+            self.assertEqual(len(verify_package(root)),64)
+
     def test_missing_source_and_bad_url(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);source=write(root/'source.txt','A preserved source.')

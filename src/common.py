@@ -1,5 +1,5 @@
 """Trusted local I/O and canonical tool boundaries."""
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 import hashlib
 import importlib.util
 import json
@@ -169,17 +169,17 @@ def tool(state, name, command, payload=None, record_id=None, artifact=None, acto
     return response
 
 
-def package_files(state):
+def iter_package_files(state, expected_paths=None):
     state = Path(state)
     if state.is_symlink():
         raise ValueError('Expected a plain campaign directory')
     state = state.resolve()
-    files = []
+    file_count = 0
     total = 0
     entries = 0
 
     def scan(directory, prefix, depth):
-        nonlocal entries, total
+        nonlocal entries, file_count, total
         if depth > 32:
             raise ValueError('Package exceeds directory depth limit')
         with os.scandir(directory) as scan_entries:
@@ -192,15 +192,18 @@ def package_files(state):
                     raise ValueError('Package contains a symlink')
                 if entry.is_dir(follow_symlinks=False):
                     with open_directory(entry.name,parent_fd=directory) as child:
-                        scan(child,relative+'/',depth+1)
+                        yield from scan(child,relative+'/',depth+1)
                 elif not entry.is_file(follow_symlinks=False):
                     raise ValueError('Package contains a special file')
                 elif relative not in PACKAGE_EXCLUSIONS:
-                    if len(files) >= MAX_PACKAGE_FILES:
+                    if file_count >= MAX_PACKAGE_FILES:
                         raise ValueError('Package exceeds file count')
+                    if expected_paths is not None and relative not in expected_paths:
+                        raise ValueError('Package drift: unexpected retained files')
                     checksum, size = fingerprint(entry.name,min(MAX_ARTIFACT,MAX_PACKAGE_BYTES-total),parent_fd=directory)
                     total += size
-                    files.append({'path':relative,'sha256':checksum,'bytes':size})
+                    file_count += 1
+                    yield {'path':relative,'sha256':checksum,'bytes':size}
 
     with open_directory(state) as root:
         for folder in PACKAGE_ROOTS:
@@ -209,8 +212,11 @@ def package_files(state):
             except FileNotFoundError:
                 continue
             with open_directory(folder,parent_fd=root) as directory:
-                scan(directory,folder+'/',0)
-    return sorted(files, key=lambda entry: Path(entry['path']))
+                yield from scan(directory,folder+'/',0)
+
+
+def package_files(state):
+    return sorted(iter_package_files(state), key=lambda entry: Path(entry['path']))
 
 
 def verify_package(state):
@@ -222,15 +228,21 @@ def verify_package(state):
             m.get('status', 'AWAITING_HUMAN_REVIEW') != 'AWAITING_HUMAN_REVIEW' or
             not isinstance(m.get('files'), list) or not 1 <= len(m['files']) <= MAX_PACKAGE_FILES):
         raise ValueError('Invalid package manifest')
-    actual = {entry['path']:entry for entry in package_files(state)}
+    pending = {}
     for expected in m['files']:
         if not isinstance(expected, dict) or not isinstance(expected.get('path'), str):
             raise ValueError('Invalid package entry')
         relative = expected['path']
-        entry = actual.pop(relative, None)
-        if (entry is None or entry['sha256'] != expected.get('sha256') or
-                ('bytes' in expected and (type(expected['bytes']) is not int or entry['bytes'] != expected['bytes']))):
+        if relative in pending:
             raise ValueError(f'Package drift: {relative}')
-    if actual:
-        raise ValueError('Package drift: unexpected retained files')
+        pending[relative] = expected
+    with closing(iter_package_files(state, pending.keys())) as entries:
+        for entry in entries:
+            relative = entry['path']
+            expected = pending.pop(relative)
+            if (entry['sha256'] != expected.get('sha256') or
+                    ('bytes' in expected and (type(expected['bytes']) is not int or entry['bytes'] != expected['bytes']))):
+                raise ValueError(f'Package drift: {relative}')
+    if pending:
+        raise ValueError(f'Package drift: {next(iter(pending))}')
     return hashlib.sha256(raw).hexdigest()
