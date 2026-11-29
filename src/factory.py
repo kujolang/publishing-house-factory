@@ -197,11 +197,19 @@ def run_phases(state,h):
             break
         if item['phase_index']>=7 and item.get('approval_reference'):
             raise ValueError('External publication is disabled for this campaign')
-        h.tick(1,False)
+        receipt=h.tick(1,False)
         item=read(state/'items/campaign.json')
         print(json.dumps({'run':state.name,'phaseIndex':item['phase_index'],'status':item['status']}),flush=True)
-        # Canonical tick IDs have one-second resolution; preserve unique receipts.
-        time.sleep(1.05)
+        # The pinned operator derives tick IDs from a UTC second and the PID.
+        # Its receipt timestamp is taken at or after that ID is generated.
+        next_tick=datetime.datetime.fromisoformat(receipt['created_at'].replace('Z','+00:00')).timestamp()+1
+        delay=next_tick-time.time()
+        if delay>1:
+            raise ValueError('Clock moved backwards after an operator tick; retry after the clock stabilizes')
+        if delay>0:
+            time.sleep(delay)
+            if time.time()<next_tick:
+                raise ValueError('Clock moved backwards after an operator tick; retry after the clock stabilizes')
     item=read(state/'items/campaign.json')
     summary={'run':state.name,'status':item['status'],'durationThisInvocationSeconds':round(time.monotonic()-started,3),'externalEffect':False}
     if item['status']=='approval_required':

@@ -3,16 +3,33 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import Mock, patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 from common import confined,digest,write,verify_package
 from editorial import validate_claims,validate_document,validate_schema,DOCUMENT,preview
-from factory import validate_brief
+from factory import run_phases, validate_brief
 
 class Contracts(unittest.TestCase):
     def test_example_brief(self):
         brief,sources=validate_brief(Path(__file__).resolve().parents[1]/'examples/videoops-launch.json')
         self.assertEqual(len(sources),2)
         self.assertIn('constraints',brief)
+
+    def test_tick_pacing_waits_only_for_the_next_receipt_second(self):
+        with tempfile.TemporaryDirectory() as directory:
+            run=Path(directory)
+            item=run/'items/campaign.json'
+            write(item,{'status':'ready','phase_index':0})
+            operator=Mock()
+            def tick(*_):
+                phase=operator.tick.call_count
+                write(item,{'status':'blocked' if phase==2 else 'in_progress','phase_index':phase})
+                return {'created_at':f'1970-01-01T00:00:0{phase}Z'}
+            operator.tick.side_effect=tick
+            with patch('factory.time.time',side_effect=[1.75,2.01,3.05]), patch('factory.time.sleep') as sleep:
+                self.assertEqual(run_phases(run,operator)['status'],'blocked')
+            sleep.assert_called_once_with(0.25)
+            self.assertEqual(operator.tick.call_count,2)
 
     def test_path_escape(self):
         with tempfile.TemporaryDirectory() as d:
