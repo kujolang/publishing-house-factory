@@ -17,7 +17,7 @@
     "verify": "npm test && python3 scripts/check_docs.py"
   },
   "dependencies": {
-    "@kujolang/kujo-runtime": "1.9.0",
+    "@kujolang/kujo-runtime": "1.11.0",
     "@openai/codex": "0.144.4"
   }
 }
