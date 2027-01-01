@@ -35,15 +35,13 @@ class Providers(unittest.TestCase):
             self.root / "factory.json",
             {"startedAt": now(), "providerPolicy": policy(), "modelDigest": "fixture"},
         )
-        write(self.root / "contracts/commissioning-editor/AGENT.md", "Editorial test")
+        write(
+            self.root / "kujo-agents/publishing-house/commissioning-editor/AGENT.md",
+            "Editorial test",
+        )
         role = patch("providers.DEPS", self.root)
         role.start()
         self.addCleanup(role.stop)
-        (self.root / "contracts").rename(self.root / "kujo-agents")
-        (self.root / "kujo-agents/publishing-house").mkdir()
-        (self.root / "kujo-agents/commissioning-editor").rename(
-            self.root / "kujo-agents/publishing-house/commissioning-editor"
-        )
         mock = patch("providers.local_digest", return_value="fixture")
         mock.start()
         self.addCleanup(mock.stop)
@@ -109,3 +107,41 @@ class Providers(unittest.TestCase):
             validate_brief(path)[0]["objective"], "Explain a library trial"
         )
         self.assertFalse((self.root / "requests").exists())
+
+    def test_missing_budget_never_authorizes_replay(self):
+        with patch(
+            "providers.local_api",
+            return_value={"done": True, "response": '{"angle":"Sample"}'},
+        ) as provider:
+            self.call()
+            (self.root / "provider-budget.json").unlink()
+            with self.assertRaisesRegex(ValueError, "budget"):
+                self.call(key="other")
+            self.assertEqual(provider.call_count, 1)
+
+    def test_elapsed_deadline(self):
+        write(
+            self.root / "factory.json",
+            {
+                "startedAt": "2020-01-01T00:00:00Z",
+                "providerPolicy": policy(),
+                "modelDigest": "fixture",
+            },
+        )
+        with patch("providers.local_api") as provider:
+            with self.assertRaisesRegex(ValueError, "deadline"):
+                self.call()
+            provider.assert_not_called()
+
+    def test_cache_identity(self):
+        import json
+
+        with patch(
+            "providers.local_api",
+            return_value={"done": True, "response": '{"angle":"Sample"}'},
+        ):
+            self.call()
+            target = self.root / "proposals/commission.json"
+            write(target, {**json.loads(target.read_bytes()), "provider": "codex"})
+            with self.assertRaisesRegex(ValueError, "cache"):
+                self.call()

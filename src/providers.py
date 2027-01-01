@@ -118,6 +118,10 @@ def dispatch(state, key, role, task, data, schema, validate):
         prior = read(target)
         require(
             read(request_path) == request
+            and prior["role"] == role
+            and prior["roleSha256"] == request["roleSha256"]
+            and prior["provider"] == cfg["provider"]
+            and prior["model"] == cfg["model"]
             and prior["requestSha256"] == identity(request)
             and prior["proposalSha256"] == identity(prior["proposal"]),
             "Changed proposal cache",
@@ -126,8 +130,6 @@ def dispatch(state, key, role, task, data, schema, validate):
         return prior["proposal"]
     if (state / "cancel.json").exists():
         raise ValueError("Cancelled")
-    if local:
-        require(local_digest(cfg) == marker["modelDigest"], "Local model changed")
     start = dt.datetime.fromisoformat(
         marker["startedAt"].replace("Z", "+00:00")
     ).timestamp()
@@ -135,8 +137,18 @@ def dispatch(state, key, role, task, data, schema, validate):
     require(remaining >= 1, "Provider deadline expired")
     timeout = min(cfg["timeout"], int(remaining))
     budget_file = confined(state, "provider-budget.json")
+    require(
+        budget_file.exists() or not (state / "requests").exists(),
+        "Missing provider budget after dispatch. Preserve this run.",
+    )
     budget = (
         read(budget_file) if budget_file.exists() else {"attempts": 0, "reserved": 0}
+    )
+    require(
+        all(
+            type(budget[k]) is int and budget[k] >= 0 for k in ("attempts", "reserved")
+        ),
+        "Invalid budget receipt",
     )
     require(budget["attempts"] < cfg["attempts"], "Provider call budget exhausted")
     prompt = (
@@ -154,6 +166,10 @@ def dispatch(state, key, role, task, data, schema, validate):
             reserve >= len(prompt.encode()) + len(json.dumps(schema)) + 1024,
             "Local context or token budget too small",
         )
+    if local:
+        require(local_digest(cfg) == marker["modelDigest"], "Local model changed")
+    timeout = min(timeout, int(start + cfg["deadline"] - time.time()))
+    require(timeout >= 1, "Provider deadline expired")
     budget["attempts"] += 1
     budget["reserved"] += reserve
     write(budget_file, budget)
@@ -203,6 +219,7 @@ def dispatch(state, key, role, task, data, schema, validate):
                 reason = "provider"
             raise ValueError("Hosted proposal failed: " + reason)
         result = json.loads(p.stdout)
+    require(time.time() <= start + cfg["deadline"], "Provider deadline expired")
     validate(result["proposal"], schema)
     require(not (state / "cancel.json").exists(), "Cancelled during proposal")
     result.update(

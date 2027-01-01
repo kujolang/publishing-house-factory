@@ -106,7 +106,7 @@ def policy(brief, root):
             string(item)
     require(
         set(pack["limits"]) == CHANNELS
-        and all(type(n) == int and 1 <= n <= 100000 for n in pack["limits"].values()),
+        and all(type(n) is int and 1 <= n <= 100000 for n in pack["limits"].values()),
         "Invalid channel limits",
     )
     effective = dict(pack)
@@ -118,7 +118,7 @@ def policy(brief, root):
                 require(
                     isinstance(v, dict)
                     and all(
-                        c in CHANNELS and type(n) == int and 0 < n <= effective[k][c]
+                        c in CHANNELS and type(n) is int and 0 < n <= effective[k][c]
                         for c, n in v.items()
                     ),
                     "Cannot relax house limits",
@@ -173,7 +173,7 @@ def ledger(claims, sources):
             raw = source["text"]
             start = e.get("start", raw.find(quote))
             require(
-                type(start) == int and start >= 0 and raw.startswith(quote, start),
+                type(start) is int and start >= 0 and raw.startswith(quote, start),
                 "Excerpt mismatch " + key,
             )
             require(
@@ -209,7 +209,7 @@ def ledger(claims, sources):
             a, b = calc["operands"]
             require(
                 all(
-                    type(x) == int
+                    type(x) is int
                     and 0 <= x <= 10**9
                     and any(
                         re.search(r"(?<!\d)" + str(x) + r"(?!\d)", q["quote"])
