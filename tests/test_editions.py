@@ -113,3 +113,33 @@ class EditionTests(unittest.TestCase):
                 p.unlink()
                 with self.assertRaises(ValueError):
                     verify_bundle(root, sha)
+
+
+class BookTests(unittest.TestCase):
+    def test_reader_package(self):
+        import books
+        import io
+        import zipfile
+        from xml.etree import ElementTree as ET
+
+        extra = prepare(ROOT / "docs/reading.json")[2]
+        assets = {"floor.png": extra["assets/floor.png"]}
+        output = books.book(extra["edition.json"], assets)
+        self.assertEqual(output, books.book(extra["edition.json"], assets))
+        with zipfile.ZipFile(io.BytesIO(output["edition.epub"])) as z:
+            self.assertEqual(z.namelist()[0], "mimetype")
+            self.assertEqual(z.getinfo("mimetype").compress_type, zipfile.ZIP_STORED)
+            self.assertEqual(z.read("EPUB/floor.png"), assets["floor.png"])
+            for name in z.namelist():
+                if name.endswith((".xml", ".opf", ".xhtml")):
+                    ET.fromstring(z.read(name))
+            self.assertIn(b'alt="Campaign stations', z.read("EPUB/chapter-1.xhtml"))
+            self.assertIn(b"<pre", z.read("EPUB/chapter-2.xhtml"))
+
+    def test_translation_and_conflict(self):
+        plan = prepare(EXAMPLE / "es.json")[2]["edition.json"]
+        self.assertEqual(plan["locale"], "es")
+        self.assertIn("una sola sucursal", plan["blocks"][1]["text"])
+        self.assertEqual(plan["review"], "pending")
+        with self.assertRaisesRegex(ValueError, "Conflicting"):
+            prepare(EXAMPLE / "conflict.json")

@@ -1,0 +1,89 @@
+{
+  "schema": "kujo.publishing-house-factory.brief/v2",
+  "title": "How to read a draft",
+  "locale": "en-GB",
+  "pack": "guide",
+  "manuscript": "reading.md",
+  "sources": [
+    {
+      "id": "review",
+      "path": "REVIEW.md",
+      "origin": "urn:kujo:review-guide",
+      "credit": "Publishing House Factory",
+      "captured": "2026-12-30",
+      "edition": "original",
+      "rights": "licensed",
+      "uses": [
+        "chapter"
+      ],
+      "disclosure": "export"
+    }
+  ],
+  "claims": [
+    {
+      "id": "approval",
+      "kind": "paraphrase",
+      "text": "A review request binds the manifest checksum",
+      "qualification": "without granting publication authority",
+      "evidence": [
+        {
+          "source": "review",
+          "quote": "The VersionSeal request binds the manifest checksum but grants no authority."
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "start",
+      "piece": "read",
+      "kind": "heading",
+      "channel": "chapter"
+    },
+    {
+      "id": "check",
+      "piece": "read",
+      "kind": "fact",
+      "channel": "chapter"
+    },
+    {
+      "id": "decide",
+      "piece": "gate",
+      "kind": "heading",
+      "channel": "chapter"
+    },
+    {
+      "id": "inspect",
+      "piece": "gate",
+      "kind": "instruction",
+      "channel": "chapter"
+    },
+    {
+      "id": "command",
+      "piece": "gate",
+      "kind": "code",
+      "channel": "chapter"
+    },
+    {
+      "id": "note",
+      "piece": "gate",
+      "kind": "note",
+      "channel": "chapter"
+    }
+  ],
+  "assets": [
+    {
+      "id": "floor",
+      "path": "factory-floor.png",
+      "block": "check",
+      "credit": "Kujo Publishing House Factory • MIT",
+      "alt": "Campaign stations linked to six output previews and a review desk",
+      "caption": "The local review desk",
+      "rights": "licensed",
+      "uses": [
+        "chapter"
+      ],
+      "disclosure": "export"
+    }
+  ]
+}

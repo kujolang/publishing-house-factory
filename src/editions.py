@@ -364,7 +364,80 @@ def prepare(path, parent=None):
             all(d in text for d in pack["disclosures"]),
             "Missing mandatory disclosure in " + key,
         )
+    assets = []
+    extras = {}
+    for key, a in indexed(b["assets"], 10).items() if b.get("assets") else []:
+        fields(
+            a,
+            "id path block credit alt caption rights uses disclosure",
+            "expires embargo decorative",
+        )
+        block = next((x for x in blocks if x["id"] == a["block"]), None)
+        require(
+            block and not any(x["block"] == a["block"] for x in assets),
+            "Unknown or duplicate image location",
+        )
+        check_rights(a, {block["channel"]})
+        string(a["credit"])
+        require(
+            a["alt"] == "" if a.get("decorative") is True else bool(string(a["alt"])),
+            "Decorative images have empty alt",
+        )
+        string(a["caption"])
+        raw = read_bytes(confined(root, a["path"]), 2000000)
+        require(
+            raw[:8] == bytes.fromhex("89504e470d0a1a0a")
+            and raw[12:16] == b"IHDR"
+            and all(
+                0 < int.from_bytes(raw[i : i + 4], "big") <= 4096 for i in (16, 20)
+            ),
+            "Use a bounded PNG image",
+        )
+        extras["assets/" + key + ".png"] = raw
+        image = {**a, "sha256": sha(raw)}
+        for name in ("caption", "alt"):
+            image[name], image[name + "Spans"] = expand(a[name], claims)
+            for span in image[name + "Spans"]:
+                reuses[span["claim"]].append(a["block"])
+        assets.append(image)
+        block["image"] = identity(image)
+        block["digest"] = identity({k: v for k, v in block.items() if k != "digest"})
+    for key, piece in pieces.items():
+        selected = [x for x in blocks if x["piece"] == key]
+        if piece["channel"] == "chapter":
+            require(
+                selected[0]["text"].startswith("# "),
+                "Start chapter with a heading: " + key,
+            )
+        for block in selected:
+            t = block["text"]
+            if block["kind"] == "code":
+                continue
+            unsupported = re.search(
+                r"(?m)^(?:#{4}|[0-9]+[.] |[*+] |[|]|```)|!\[|<[/a-zA-Z]|\*\*|~~", t
+            )
+            require(
+                not unsupported,
+                "Unsupported Markdown in "
+                + block["id"]
+                + " — use plain text or fenced code",
+            )
+            if t.startswith("- "):
+                require(
+                    all(x.startswith("- ") for x in t.splitlines()),
+                    "Mixed list in " + block["id"],
+                )
+            for target in re.findall(r"\]\(([^)]*)\)", t):
+                require(
+                    re.fullmatch(r"https://[^\s()]+", target)
+                    or target in ["#" + x["id"] for x in selected],
+                    "Invalid link in " + block["id"],
+                )
+    require(not {"edition", "contents"}.intersection(pieces), "Reserved piece name")
     program = {
+        "assets": assets,
+        "credits": {k: v["credit"] for k, v in sources.items()},
+        "modified": max(v["captured"] for v in sources.values()) + "T00:00:00Z",
         "schema": "house.edition/v2",
         "title": b["title"],
         "locale": b["locale"],
@@ -378,7 +451,12 @@ def prepare(path, parent=None):
         "manuscriptSha256": sha(manuscript),
         "commissionSha256": identity(b),
         "sources": {k: v["sha256"] for k, v in sources.items()},
-        "compiler": sha(Path(__file__).read_bytes()),
+        "compiler": identity(
+            {
+                f: sha((ROOT / "src" / f).read_bytes())
+                for f in ("editions.py", "desk.py", "books.py")
+            }
+        ),
         "review": "pending",
         "externalEffect": False,
     }
@@ -395,5 +473,10 @@ def prepare(path, parent=None):
     return (
         brief,
         list(sources.values()),
-        {"edition.json": program, "commission.json": b, "manuscript.md": manuscript},
+        {
+            **extras,
+            "edition.json": program,
+            "commission.json": b,
+            "manuscript.md": manuscript,
+        },
     )

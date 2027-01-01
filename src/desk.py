@@ -2,8 +2,17 @@
 
 from datetime import datetime, timedelta
 from pathlib import Path
-import html
-from common import confined, digest, package_files, read, tool, verify_package, write
+import books
+from common import (
+    read_bytes,
+    confined,
+    digest,
+    package_files,
+    read,
+    tool,
+    verify_package,
+    write,
+)
 from editions import identity, require
 from editorial import DIMENSIONS
 
@@ -19,6 +28,12 @@ def edition(state, brief):
         == data["commissionSha256"],
         "Author inputs changed",
     )
+    for image in data["assets"]:
+        require(
+            digest(confined(state, "input/assets/" + image["id"] + ".png"))
+            == image["sha256"],
+            "Asset changed",
+        )
     return data
 
 
@@ -111,6 +126,15 @@ def dossier(state, sources, claims):
 def compile_pieces(state, data):
     out = state / "output"
     inventory = {}
+    images = {img["block"]: img for img in data["assets"]}
+    assets = {
+        img["id"] + ".png": read_bytes(
+            confined(state, "input/assets/" + img["id"] + ".png"), 2000000
+        )
+        for img in images.values()
+    }
+    for name, value in {**assets, **books.book(data, assets)}.items():
+        inventory[name] = digest(write(out / "pieces" / name, value))
     for key, piece in data["pieces"].items():
         blocks = [x for x in data["blocks"] if x["piece"] == key]
         text = "\n\n".join(x["text"] for x in blocks) + "\n"
@@ -132,11 +156,8 @@ def compile_pieces(state, data):
                 "edition": data["id"],
                 "externalEffect": False,
             }
-        body = "".join(
-            '<p id="' + b["id"] + '">' + html.escape(b["text"]) + "</p>" for b in blocks
-        )
-        files[key + ".html"] = (
-            f'<!doctype html><html lang="{data["locale"]}"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>{html.escape(data["title"])}</title><main>{body}</main></html>'
+        files[key + ".html"] = books.page(
+            data, data["title"], "<main>" + books.body(blocks, images) + "</main>"
         )
         for name, value in files.items():
             inventory[name] = digest(write(out / "pieces" / name, value))
@@ -191,7 +212,11 @@ def perform(state, phase, brief, sources):
         )
         return {"sha256": digest(path)}
     if phase == "asset-production":
-        return {"mode": "text-only", "externalAssets": False}
+        return {
+            "mode": "local" if data["assets"] else "text-only",
+            "assets": data["assets"],
+            "externalAssets": False,
+        }
     if phase == "editorial-review":
         unverified(
             state, out / "manuscript.md", "artifact-manuscript", "review-primary"

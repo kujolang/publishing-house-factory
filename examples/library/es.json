@@ -1,0 +1,65 @@
+{
+  "schema": "kujo.publishing-house-factory.brief/v2",
+  "title": "Noche en la biblioteca • ejemplo ficticio",
+  "locale": "es",
+  "pack": "community",
+  "manuscript": "es.md",
+  "sources": [
+    {
+      "id": "register",
+      "path": "roll-24.txt",
+      "origin": "urn:linden:register",
+      "credit": "Linden Library (fictional)",
+      "captured": "2026-12-30",
+      "edition": "correction",
+      "rights": "owned",
+      "uses": [
+        "article",
+        "chapter",
+        "email",
+        "landing",
+        "post",
+        "script"
+      ],
+      "disclosure": "export"
+    }
+  ],
+  "claims": [
+    {
+      "id": "count",
+      "kind": "paraphrase",
+      "text": "24 personas asistieron",
+      "qualification": "a una prueba piloto en una sola sucursal",
+      "evidence": [
+        {
+          "source": "register",
+          "quote": "24 people attended a pilot at one branch."
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "headline",
+      "channel": "article",
+      "piece": "article",
+      "kind": "heading",
+      "field": "title"
+    },
+    {
+      "id": "lead",
+      "channel": "article",
+      "piece": "article",
+      "kind": "fact",
+      "field": "body"
+    },
+    {
+      "id": "context",
+      "channel": "article",
+      "piece": "article",
+      "kind": "opinion",
+      "field": "body"
+    }
+  ],
+  "intent": "translation"
+}

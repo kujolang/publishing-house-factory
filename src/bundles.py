@@ -49,6 +49,8 @@ def export(state, target, mode):
         )
         if mode == "full":
             sources = read(confined(state, "input/sources.json"))
+            if manifest["schema"].endswith("/v2"):
+                sources.extend(read(confined(state, "input/edition.json"))["assets"])
             require(
                 all(s.get("disclosure") in ("export", "hosted") for s in sources),
                 "Full evidence export needs explicit disclosure rights",
