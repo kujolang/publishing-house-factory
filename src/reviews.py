@@ -6,6 +6,29 @@ from editorial import DIMENSIONS
 from inspectors import current, load
 
 
+def editorial_scope(piece):
+    return "primary" if piece["channel"] in ("article", "chapter") else "adaptations"
+
+
+def missing_reviews(data, feedback):
+    """An adverse judgment stays open for this edition, even after another pass."""
+    missing = {}
+    for key, piece in data["pieces"].items():
+        required = {editorial_scope(piece)}
+        if (
+            data.get("intent") == "translation"
+            or data.get("languageReview") == "pending"
+        ):
+            required.add("language")
+        decisions = [r for r in feedback if key in r["pieces"]]
+        passed = {r["scope"] for r in decisions if r["verdict"] == "pass"}
+        challenged = {r["scope"] for r in decisions if r["verdict"] != "pass"}
+        remaining = (required - passed) | challenged
+        if remaining:
+            missing[key] = sorted(remaining)
+    return missing
+
+
 def record(state, feedback):
     require(not (state / "withdrawal.json").exists(), "Edition withdrawn")
     data = load(state)
@@ -32,6 +55,13 @@ def record(state, feedback):
         and len(set(pieces)) == len(pieces)
         and set(pieces) <= data["pieces"].keys(),
         "Unknown coverage",
+    )
+    require(
+        feedback["scope"] == "language"
+        or all(
+            editorial_scope(data["pieces"][key]) == feedback["scope"] for key in pieces
+        ),
+        "Review scope does not match the selected pieces",
     )
     ratings = feedback["dimensions"]
     require(

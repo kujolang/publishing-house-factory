@@ -114,7 +114,11 @@ function showEdition(run,desk){
     reviews.append(el('small','Independent recheck required'));
   }
   reviews.append(el('h2','Verified package'),el('p',desk.packageSha256),el('p','Editorial feedback cannot authorize publication.'));
-  reviews.append(el('p','Uncovered pieces · '+(desk.uncovered.join(', ')||'None')));
+  reviews.append(el('h3','Outstanding reviews'));
+  if(!desk.uncovered.length)reviews.append(el('p','All requested review scopes are covered. Publication remains disabled.'));
+  for(const [piece,scopes] of Object.entries(desk.missingReviews||{})){
+    reviews.append(el('p',piece+' · '+scopes.join(' and ')));
+  }
   reviews.append(el('p','Model cost · '+desk.cost+' · Operator attempts '+JSON.stringify(desk.attempts)));
   if(desk.parent)reviews.append(el('p','Parent edition · '+desk.parent.run));
   if(!desk.feedback.length)reviews.append(el('p','No independent feedback recorded.'));

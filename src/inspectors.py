@@ -92,7 +92,7 @@ def compare(old, new):
 
 
 def overview(state, details=False):
-    from reviews import history
+    from reviews import history, missing_reviews
 
     item = read(confined(state, "items/campaign.json"))
     marker = read(confined(state, "factory.json"))
@@ -136,14 +136,13 @@ def overview(state, details=False):
     if result["edition"]:
         data = read(confined(state, "input/edition.json"))
         feedback = history(state, result["packageSha256"])
-        covered = {p for r in feedback if r["verdict"] == "pass" for p in r["pieces"]}
-        disputed = {p for r in feedback if r["verdict"] != "pass" for p in r["pieces"]}
-        covered -= disputed
+        missing = missing_reviews(data, feedback)
         result.update(
             reused=read(confined(state, "output/index.json")).get("reused", []),
             pieces=list(data["pieces"]),
             claims=list(data["claims"]),
-            uncovered=sorted(set(data["pieces"]) - covered),
+            uncovered=sorted(missing),
+            missingReviews=missing,
             openFindings=sum(len(x["findings"]) for x in feedback),
         )
         if details:

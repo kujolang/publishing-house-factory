@@ -22,6 +22,10 @@ for(const width of [1440,390]){
  assert(await page.locator('.line:focus').count());
  for(const id of ['tab-outputs','tab-reviews','tab-floor']){
   await page.locator('#'+id).click();
+  if(id==='tab-reviews'){
+    await page.getByText('article · primary',{exact:true}).waitFor();
+    await page.getByText('radio · adaptations',{exact:true}).waitFor();
+  }
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),id+' overflow at '+width);
  }
  await page.route('**/api/desk/*',route=>route.fulfill({json:{hashStatus:'unverified'}}));
