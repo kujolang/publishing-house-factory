@@ -1,0 +1,374 @@
+{
+  "revision": "d7e068deaff88afcfed7360da4994846a5b6fd48",
+  "tests": [
+    "test_incomplete_inventory",
+    "test_unsupported_pass",
+    "test_dependency_identity_and_status_reject_wrong_nested_or_dirty_checkouts",
+    "test_document_citations",
+    "test_exact_support",
+    "test_example_brief",
+    "test_html_escaping",
+    "test_missing_source_and_bad_url",
+    "test_package_drift",
+    "test_path_escape",
+    "test_structured_write_preserves_format_and_discards_partial_encoding",
+    "test_tick_pacing_waits_only_for_the_next_receipt_second",
+    "test_unlisted_package_artifact_is_rejected_without_hashing_it",
+    "test_reader_package",
+    "test_translation_and_conflict",
+    "test_conflict_and_unmapped",
+    "test_pack_policy",
+    "test_real_correction_and_portable_copy",
+    "test_repeated_unicode",
+    "test_rights",
+    "test_blocks_and_format",
+    "test_declared_calculation",
+    "test_dropped_qualification",
+    "test_image_disclosure_and_caption",
+    "test_output_limit_applies_to_heading",
+    "test_private_reference_in_scope",
+    "test_unmarked_number_is_flagged",
+    "test_unselected_copy_and_roles",
+    "test_cached_phase_rejects_changed_artifact",
+    "test_cached_phase_requires_correct_identity_and_complete_outputs",
+    "test_changed_packet_cannot_replace_source_evidence",
+    "test_factory_lock_and_frozen_pins_precede_operator_work",
+    "test_lease_and_missing_adapter_fail_closed",
+    "test_publication_adapter_rejects_effects",
+    "test_real_tools_complete_local_package_and_detect_drift",
+    "test_review_cannot_pass_with_blocking_findings",
+    "test_cache_identity",
+    "test_cache_limits_and_policy",
+    "test_consult_never_falls_back_to_hosted",
+    "test_elapsed_deadline",
+    "test_idea",
+    "test_malformed_and_cancelled",
+    "test_missing_budget_never_authorizes_replay",
+    "test_unknown_price_or_remote"
+  ],
+  "network": "first two campaigns ran under sandbox-exec deny network*",
+  "examples": [
+    {
+      "run": "20270101-054651-3a3f0b12",
+      "mode": "authored",
+      "phase": 7,
+      "attempts": {},
+      "status": "approval_required",
+      "publicationEnabled": false,
+      "hashStatus": "verified",
+      "calls": 0,
+      "cost": 0,
+      "packageSha256": "1711379de639583f9270fc96289b6360307a6526ddd52cfcd1e8385ce677da7b",
+      "edition": "f02495ddebc27312413f7e36e3bbb111bc987bded484fb4694d34bdbd6463117",
+      "review": "unverified",
+      "parent": null,
+      "reused": [],
+      "pieces": [
+        "article",
+        "letter",
+        "report",
+        "invite",
+        "visit",
+        "counting",
+        "listening",
+        "radio"
+      ],
+      "claims": [
+        "count"
+      ],
+      "uncovered": [
+        "article",
+        "counting",
+        "invite",
+        "letter",
+        "listening",
+        "radio",
+        "report",
+        "visit"
+      ],
+      "openFindings": 0,
+      "manuscript": "d9c1713a959b0d89ee454cace34a6c26e46a8e753b5f59ca41fa7ed06ccfeefc",
+      "piecesSha256": {
+        "edition.epub": "5220b3d1d0e871e45b5485c51a8e4cb706c95762e8dbc050ca79eee965143f1d",
+        "contents.html": "875ec084141d5d6631cb188902a67d2e7ed254fffc6424ecdd833096176fc1b2",
+        "chapter-1.xhtml": "f477dbfaf291da62603d78cae470fd71e2b27bf57ab4e4d2e4f806db3c9a0feb",
+        "chapter-2.xhtml": "7f4ac28789d8e785ce2ad276fb922a2f4e8fa89b02849836c71877e6d9710667",
+        "article.md": "bfde5a8bc10a557967750b4bc0939ee011ff46512f51b053aeb56a59dc29131e",
+        "article.html": "bde872286bd33e5144b91969801d45b58b990d4cfb714221e09be982b618d97b",
+        "letter.md": "f7d387c1f32d512cdaf5f8b205f0819817dd44e2b08dd897f28211e037f3a057",
+        "letter.txt": "f7d387c1f32d512cdaf5f8b205f0819817dd44e2b08dd897f28211e037f3a057",
+        "letter.html": "79d71c5e2ea29080a390cf6360dfd3ba0b8c6b9e08037aaec42c61b33342266d",
+        "report.md": "ef76349aa941cc4580f9518569d01492f582aa40fd6c120d00b158846034cbf8",
+        "report.html": "d9fa6d8a9fdb08ececa02089cc144b1cb061dd7d8daebe8d98e4a2f451dcfa50",
+        "invite.md": "34d3b999ac183bea7f0845999c2a60b7f224039ba2ac25cc7cd3ceb1a53f5e19",
+        "invite.html": "2f0f05f916555c050f1feb022f178f851da01190dcae959d4a8a51d6be0f3871",
+        "visit.md": "66211e040e8d698769809f770dcc3d9dadf8eebd1daa17cbdcbe92bf16a06121",
+        "visit.html": "22548ae60ae69c7c003d90a92e95dee094eb2d5f97675d7cda37cbd44ae42d12",
+        "counting.md": "af1fc8bffe92ddc0a12f70f09a58d8fe5829fa651183ad246050fa08988086ac",
+        "counting.html": "5e2b16fd5ac81e1a95a5f0f9bb9ec453108c576e5168d518bdaa2b0dbc143b57",
+        "listening.md": "7767f127e05e9a87a191028dc847b396a301f445087f52821b0854c440835aca",
+        "listening.html": "2c9424c96182d43e8e0f993552fdabe6ea42d78619e3c129cca90b81456bce62",
+        "radio.md": "ca6d8c31db8340c859ce9d2d384551f59fd603a2e3b89e4aff385a9cceb5a924",
+        "radio.json": "53b405b98d7e8d1b3f4cabde8b3b57e32d975523e85164b08181046e5c87176e",
+        "radio.html": "5933304d1f7ff3163a61a52ecda298881b0e06e52febfc36f3178eb49742817f"
+      }
+    },
+    {
+      "run": "20270101-054702-b5929e4f",
+      "mode": "authored",
+      "phase": 7,
+      "attempts": {},
+      "status": "approval_required",
+      "publicationEnabled": false,
+      "hashStatus": "verified",
+      "calls": 0,
+      "cost": 0,
+      "packageSha256": "922b17588800844ed88589c629af4639abf63a4aba68da632e4d9b1183457195",
+      "edition": "acd96b136a71e435862b9abdeb4957708f72b37719494fdabbe2808f908da417",
+      "review": "unverified",
+      "parent": {
+        "run": "20270101-054651-3a3f0b12",
+        "sha256": "1711379de639583f9270fc96289b6360307a6526ddd52cfcd1e8385ce677da7b"
+      },
+      "reused": [
+        "invite.html",
+        "invite.md",
+        "listening.html",
+        "listening.md"
+      ],
+      "pieces": [
+        "article",
+        "letter",
+        "report",
+        "invite",
+        "visit",
+        "counting",
+        "listening",
+        "radio"
+      ],
+      "claims": [
+        "count"
+      ],
+      "uncovered": [
+        "article",
+        "counting",
+        "invite",
+        "letter",
+        "listening",
+        "radio",
+        "report",
+        "visit"
+      ],
+      "openFindings": 0,
+      "manuscript": "d9c1713a959b0d89ee454cace34a6c26e46a8e753b5f59ca41fa7ed06ccfeefc",
+      "piecesSha256": {
+        "edition.epub": "ab23856bd97383ad0587a00ad6a885aec7e561f6448712c7423b1f0fd0b206cf",
+        "contents.html": "875ec084141d5d6631cb188902a67d2e7ed254fffc6424ecdd833096176fc1b2",
+        "chapter-1.xhtml": "e34157efc27112db070d328f9d79d7e37913196b9c354c627aa628dedc2b4fc8",
+        "chapter-2.xhtml": "7f4ac28789d8e785ce2ad276fb922a2f4e8fa89b02849836c71877e6d9710667",
+        "invite.md": "34d3b999ac183bea7f0845999c2a60b7f224039ba2ac25cc7cd3ceb1a53f5e19",
+        "invite.html": "2f0f05f916555c050f1feb022f178f851da01190dcae959d4a8a51d6be0f3871",
+        "listening.md": "7767f127e05e9a87a191028dc847b396a301f445087f52821b0854c440835aca",
+        "listening.html": "2c9424c96182d43e8e0f993552fdabe6ea42d78619e3c129cca90b81456bce62",
+        "article.md": "2f9ffa28814933a7b9946bdd2d0441f287c169ead4e19786898be3b30173982f",
+        "article.html": "d4a6e4c22e23c4bf35602479e48555b438833f6879eb721b511b733605d72fe9",
+        "letter.md": "2bbdf6b00cbca6338db0106470298fe67d4b54f23624121117fa90e7df0b2f30",
+        "letter.txt": "2bbdf6b00cbca6338db0106470298fe67d4b54f23624121117fa90e7df0b2f30",
+        "letter.html": "500727ae8344df1c584a4a555e188292840702fdd87e79a1ddafa613759966b5",
+        "report.md": "fbf2a444d1fca60eb7c44ac2cf4c976740cdcaa43e96bd91556352d82cf9cf23",
+        "report.html": "6a918cceebaa421b8428e9ba28541b651efb4b2aaca1277a9a89428b682f5f26",
+        "visit.md": "afd004a7b2fbae1d98979eecf4ce31e3bce2498f5e8015b76714fe0137986209",
+        "visit.html": "7ff574045d0718397ade7db34ff13d0cc00bbbe05d994f5937d6d8275753eb06",
+        "counting.md": "31b69120bc268eb296df76856181f55c60437aede98377a3b7bfab7ad1431fa7",
+        "counting.html": "fe1431aecdd512b978e857d22c00e6f6cca6b9d9aac0e9f5c3976361d3879bc5",
+        "radio.md": "b81b0445758a04b84abf12e328de66b1c09cdb6219bb613e953ad370d11a0cd3",
+        "radio.json": "db8d6e37dafab37a1b509d40388dbd19df32bbb05f93b4c036a22e1dc00e3114",
+        "radio.html": "e46d18681a9379f3193df5d2bdaaa48ce6e8155b3f7a14aa895da5e1fc977c6e"
+      }
+    },
+    {
+      "run": "20270101-054635-1db05271",
+      "mode": "authored",
+      "phase": 7,
+      "attempts": {},
+      "status": "approval_required",
+      "publicationEnabled": false,
+      "hashStatus": "verified",
+      "calls": 0,
+      "cost": 0,
+      "packageSha256": "c838a008165685ef03f49bad09a8da7ddf37eb22aea3b12a452f7c54a2787129",
+      "edition": "4b41b6a53d98deef8c8b6a07f3ba2f6fd7bb900a3c1500e6f135ae2b4aafca83",
+      "review": "unverified",
+      "parent": null,
+      "reused": [],
+      "pieces": [
+        "read",
+        "gate"
+      ],
+      "claims": [
+        "approval"
+      ],
+      "uncovered": [
+        "gate",
+        "read"
+      ],
+      "openFindings": 0,
+      "manuscript": "a08f6b000559f0c67b2ed532f76fb07bc45660d351e24b8708a64ccf9faa0e71",
+      "piecesSha256": {
+        "floor.png": "ca386bf5a2566a51469831f8c4ce476e8cd2011b04e88ec8783bef01e6dc567b",
+        "edition.epub": "0d0b9dd4d0f6e0a58b4d7e6340f572886f3791838226125391a469dd71a0da7f",
+        "contents.html": "274fbeb1ddb9f669d58fb820914f9b1306d20d2fa3c3af5ac5a1a8e4c9b71c61",
+        "chapter-1.xhtml": "a98e3c36cb4bd264dbd2c6b787cd62d2edb0e3472af41a512f3d07106d48098b",
+        "chapter-2.xhtml": "c8d6f1d72de54b1bf667b4c089b8ace786017294fc4c7d0abeaa70ae21330b83",
+        "read.md": "9ba74d2077c1935ff0426df96529d3d0e65d77aa1e4044e11d1a69ed57074c60",
+        "read.html": "143046296e54d4cecd252e6712be59a57e9b56f2166409ba8f89f29c620215d5",
+        "gate.md": "048da40147682375795dbf99d0b12df9010e12a35146531ab68330f3aab4f7cc",
+        "gate.html": "0d8b94b330034594a8b3fd0e00098e18e822bbe79b12306b7ac78222c359ba90"
+      }
+    },
+    {
+      "run": "20270101-054646-4a0dc69d",
+      "mode": "authored",
+      "phase": 7,
+      "attempts": {},
+      "status": "approval_required",
+      "publicationEnabled": false,
+      "hashStatus": "verified",
+      "calls": 0,
+      "cost": 0,
+      "packageSha256": "daf2a20397b23e1ca91d3092c804ddec4a04fb7698af21b2957fb0e567722186",
+      "edition": "b379e6312ad6d0a9ebfa9855c20c1e4d215479b12ce6f0aa77a24be1e14123f8",
+      "review": "unverified",
+      "parent": null,
+      "reused": [],
+      "pieces": [
+        "article"
+      ],
+      "claims": [
+        "count"
+      ],
+      "uncovered": [
+        "article"
+      ],
+      "openFindings": 0,
+      "manuscript": "ded06a48526aef7e3779710b3c6f1dbae5400d3ba07f601fa5f3c1c7f5a23090",
+      "piecesSha256": {
+        "article.md": "f6cd4592c101cb087c3d727c298a53a6ca6389855a446ed5bf4509fc6b63dca5",
+        "article.html": "35c46db0f8b0174a69e1224740baf591480824a4ec6191fd034a75c72455378f"
+      }
+    },
+    {
+      "run": "20270101-054658-c070ad35",
+      "mode": "authored",
+      "phase": 7,
+      "attempts": {},
+      "status": "approval_required",
+      "publicationEnabled": false,
+      "hashStatus": "verified",
+      "calls": 0,
+      "cost": 0,
+      "packageSha256": "c0e5e2e09155374343d4916e437c756fcfe60f6743c5efa44cb8a25ee04e4740",
+      "edition": "48d47dd3739f81510d5e33dc699a7f96c63365404d53eb9253bb01816d0c02e8",
+      "review": "unverified",
+      "parent": null,
+      "reused": [],
+      "pieces": [
+        "article"
+      ],
+      "claims": [
+        "count"
+      ],
+      "uncovered": [
+        "article"
+      ],
+      "openFindings": 0,
+      "manuscript": "d9c1713a959b0d89ee454cace34a6c26e46a8e753b5f59ca41fa7ed06ccfeefc",
+      "piecesSha256": {
+        "article.md": "bfde5a8bc10a557967750b4bc0939ee011ff46512f51b053aeb56a59dc29131e",
+        "article.html": "bde872286bd33e5144b91969801d45b58b990d4cfb714221e09be982b618d97b"
+      }
+    }
+  ],
+  "CMS": {
+    "factoryCommit": "d7e068deaff88afcfed7360da4994846a5b6fd48",
+    "legacy": "20261113-065550-16f495f8",
+    "authored": "20270101-054702-b5929e4f",
+    "changedBytes": "rejected",
+    "v2": "refused",
+    "published": false
+  },
+  "desktopAndMobile": [
+    "PASS 1440",
+    "PASS 390"
+  ],
+  "reader": [
+    "Validating using EPUB version 3.4 rules.",
+    "No errors or warnings detected.",
+    "Messages: 0 fatals / 0 errors / 0 warnings / 0 infos",
+    "",
+    "EPUBCheck completed",
+    "{\"size\":100,\"label\":\"Read the candidate\",\"font\":\"16px\",\"width\":672,\"viewport\":672,\"images\":[[1600,\"Campaign stations linked to six output previews and a review desk\"]]}",
+    "{\"size\":100,\"label\":\"Check the bytes\",\"font\":\"16px\",\"width\":672,\"viewport\":672,\"images\":[]}",
+    "{\"size\":160,\"label\":\"Read the candidate\",\"font\":\"25.6px\",\"width\":810,\"viewport\":810,\"images\":[[1600,\"Campaign stations linked to six output previews and a review desk\"]]}",
+    "{\"size\":160,\"label\":\"Check the bytes\",\"font\":\"25.6px\",\"width\":810,\"viewport\":810,\"images\":[]}"
+  ],
+  "upgrade": [
+    "Verified retained synthetic campaign cac9eb48661382e2f1b33341305fa28c5c9ef3b3ffb4154a853fb27040421245",
+    "Verified retained synthetic campaign cac9eb48661382e2f1b33341305fa28c5c9ef3b3ffb4154a853fb27040421245",
+    "Verified retained synthetic campaign cac9eb48661382e2f1b33341305fa28c5c9ef3b3ffb4154a853fb27040421245"
+  ],
+  "libraryReader": [
+    "Validating using EPUB version 3.4 rules.",
+    "No errors or warnings detected.",
+    "Messages: 0 fatals / 0 errors / 0 warnings / 0 infos",
+    "",
+    "EPUBCheck completed",
+    "{\"size\":100,\"label\":\"Count visits carefully\",\"font\":\"16px\",\"width\":672,\"viewport\":672,\"images\":[]}",
+    "{\"size\":100,\"label\":\"Listen after counting\",\"font\":\"16px\",\"width\":672,\"viewport\":672,\"images\":[]}",
+    "{\"size\":160,\"label\":\"Count visits carefully\",\"font\":\"25.6px\",\"width\":810,\"viewport\":810,\"images\":[]}",
+    "{\"size\":160,\"label\":\"Listen after counting\",\"font\":\"25.6px\",\"width\":810,\"viewport\":810,\"images\":[]}"
+  ],
+  "upstream": {
+    "agent_receipts_checked": 38,
+    "external_effect": false,
+    "record_references_checked": 46,
+    "sha256": "10bafa464605eb707fdd9e13b749c3eb65a952475b23808ce4f0b7db072f107b",
+    "workflow_count": 11
+  },
+  "operatorTests": [
+    "test_event_commissioning_is_policy_bounded_and_idempotent (test_operator.OperatorTests) ... ok",
+    "test_init_profiles_doctor_and_idempotent_intake (test_operator.OperatorTests) ... ok",
+    "test_live_adapter_failure_retries_then_blocks_and_can_resume (test_operator.OperatorTests) ... ok",
+    "test_live_phase_adapter_advances_with_checksum_bound_receipt (test_operator.OperatorTests) ... ok",
+    "test_missing_source_and_duplicate_lease_fail_closed (test_operator.OperatorTests) ... ok",
+    "test_plan_dependency_tick_resume_and_low_risk_auto_flow (test_operator.OperatorTests) ... ok"
+  ],
+  "cmsTest": [
+    "✔ P49 verifies the retained published demo Factory run and imports a private CMS draft (2740.976589ms)",
+    "ℹ tests 1",
+    "ℹ suites 0",
+    "ℹ pass 1",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ todo 0",
+    "ℹ duration_ms 2934.21813"
+  ],
+  "ci": "https://github.com/kujolang/publishing-house-factory/actions/runs/53096371668",
+  "localAdvice": {
+    "usage": {
+      "prompt_eval_count": 1481,
+      "eval_count": 338
+    },
+    "role": "social-community-editor",
+    "model": "qwen3.5:4b",
+    "provider": "ollama",
+    "roleSha256": "a4f4aa895e649ccc4f5c8abc70837664b1d79d94d132e59fd1e42d85ca5a881f",
+    "requestSha256": "0042d0810c58415947847504ac852de7ebf78ab6172c40fe64aff239f2f3623c",
+    "proposalSha256": "6a3a6bcedc0ab668877e8e583ee7c641eb67280978a74cdd15b17dc36c978a1c",
+    "durationSeconds": 178.427,
+    "attempt": 1,
+    "cost": 0,
+    "externalPublication": false
+  }
+}

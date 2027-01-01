@@ -1,0 +1,41 @@
+{
+  "schema": "house.cues/v1",
+  "cues": [
+    {
+      "order": 1,
+      "block": "mic",
+      "copy": "At Linden Library, 24 people attended a pilot at one branch.",
+      "evidence": [
+        {
+          "claim": "count",
+          "start": 19,
+          "end": 59,
+          "dependency": "5254333e6f4ec1a155657dd86eddfa44732f257c8d911996e6c6732ed08b2c29"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "block": "close",
+      "copy": "Leave a moment for the listener. What would you change?",
+      "evidence": []
+    }
+  ],
+  "edition": "acd96b136a71e435862b9abdeb4957708f72b37719494fdabbe2808f908da417",
+  "rights": [
+    {
+      "source": "register",
+      "rights": "owned",
+      "uses": [
+        "article",
+        "chapter",
+        "email",
+        "landing",
+        "post",
+        "script"
+      ],
+      "credit": "Linden Library (fictional)"
+    }
+  ],
+  "externalEffect": false
+}

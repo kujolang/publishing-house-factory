@@ -1,19 +1,19 @@
 {
   "jobs": [
     {
-      "run": "20270101-053837-08094096",
+      "run": "20270101-054651-3a3f0b12",
       "status": "approval_required",
-      "durationThisInvocationSeconds": 8.104,
+      "durationThisInvocationSeconds": 7.952,
       "externalEffect": false,
-      "packageSha256": "6c7ba4db4d59f4f16dc82ec3f4a85e73dcee8c955df2b3cbe1b2f790eb4c6010",
+      "packageSha256": "1711379de639583f9270fc96289b6360307a6526ddd52cfcd1e8385ce677da7b",
       "package": "output/package.json"
     },
     {
-      "run": "20270101-053848-bd7686c6",
+      "run": "20270101-054702-b5929e4f",
       "status": "approval_required",
-      "durationThisInvocationSeconds": 7.366,
+      "durationThisInvocationSeconds": 9.942,
       "externalEffect": false,
-      "packageSha256": "54e11484f96138e7d4995a5979bc0967751ef99ac5c31feb27929eaa2bbf2b8c",
+      "packageSha256": "922b17588800844ed88589c629af4639abf63a4aba68da632e4d9b1183457195",
       "package": "output/package.json"
     }
   ],
@@ -24,12 +24,12 @@
     "listening.md"
   ],
   "delta": {
-    "from": "1c7d3ada9a08f677f6e569295a9a1f9016143cac1613540a5ed0ffe91f50082e",
-    "to": "8ac72d3ada935946a1325b50babfc7f2b576a7ebf306dbb2ff623b0c6222d2f6",
+    "from": "f02495ddebc27312413f7e36e3bbb111bc987bded484fb4694d34bdbd6463117",
+    "to": "acd96b136a71e435862b9abdeb4957708f72b37719494fdabbe2808f908da417",
     "changed": {
       "headline": {
-        "before": "# Library night \u2022 42 people attended a pilot at one branch",
-        "after": "# Library night \u2022 24 people attended a pilot at one branch",
+        "before": "# Library night • 42 people attended a pilot at one branch",
+        "after": "# Library night • 24 people attended a pilot at one branch",
         "reason": "content or supporting evidence",
         "piece": "article"
       },
@@ -52,8 +52,8 @@
         "piece": "radio"
       },
       "photo": {
-        "before": "Reading room \u2022 42 people attended a pilot at one branch.",
-        "after": "Reading room \u2022 24 people attended a pilot at one branch.",
+        "before": "Reading room • 42 people attended a pilot at one branch.",
+        "after": "Reading room • 24 people attended a pilot at one branch.",
         "reason": "content or supporting evidence",
         "piece": "visit"
       },
@@ -64,20 +64,20 @@
         "piece": "counting"
       },
       "post": {
-        "before": "Linden Library \u2022 42 people attended a pilot at one branch. What should we try next?",
-        "after": "Linden Library \u2022 24 people attended a pilot at one branch. What should we try next?",
+        "before": "Linden Library • 42 people attended a pilot at one branch. What should we try next?",
+        "after": "Linden Library • 24 people attended a pilot at one branch. What should we try next?",
         "reason": "content or supporting evidence",
         "piece": "report"
       },
       "subject": {
-        "before": "Library night \u2022 42 people attended a pilot at one branch",
-        "after": "Library night \u2022 24 people attended a pilot at one branch",
+        "before": "Library night • 42 people attended a pilot at one branch",
+        "after": "Library night • 24 people attended a pilot at one branch",
         "reason": "content or supporting evidence",
         "piece": "letter"
       },
       "web": {
-        "before": "The library trial \u2022 42 people attended a pilot at one branch.",
-        "after": "The library trial \u2022 24 people attended a pilot at one branch.",
+        "before": "The library trial • 42 people attended a pilot at one branch.",
+        "after": "The library trial • 24 people attended a pilot at one branch.",
         "reason": "content or supporting evidence",
         "piece": "visit"
       }
@@ -97,9 +97,9 @@
     ],
     "freshReviewRequired": true
   },
-  "verifier": "03f1d8c9cb7f12a619f859dbcd76edb7d70d10fa615e4882ffc6e6b34153bae4",
+  "verifier": "5be45e2714d541c9d1039dc3651975fab21c2f59e04cdc2c80d70bab9153d351",
   "bundles": {
-    "full": "5f2f9ce8af078dd191344941c9d77e8c9e36bc7d58b5ca087ab91bff7cadfbb7",
-    "redacted": "fdb7c380de46942b82182f74517c9bb2a03f1ee6f22dae1aea9a9abb81d473e0"
+    "full": "6920d27aaf666bd1d919f0668c6f340f2558bc7becedb267ab4a535eb2220907",
+    "redacted": "ccdb1372343fab86f218280c262c49cd2353afe46b091adebd3087646cb141e6"
   }
 }
