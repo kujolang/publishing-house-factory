@@ -1,0 +1,211 @@
+{
+  "platform": "Darwin x86_64",
+  "python": "3.10.5",
+  "baseline": "fdc0c631051308d7c2787c6b97eefd9fc8419a88",
+  "manifest": "b9ffdf3785d525f082fb563b9ae86097585e7c9ff98b08a69b295838e0f1c9fc",
+  "files": 38,
+  "before": {
+    "ms": [
+      15.8,
+      15.347,
+      13.519,
+      14.07,
+      16.38,
+      15.243,
+      15.949
+    ],
+    "median": 15.347,
+    "minimum": 13.519,
+    "maximum": 16.38
+  },
+  "after": {
+    "ms": [
+      6.77,
+      6.681,
+      5.291,
+      5.479,
+      8.996,
+      6.327,
+      8.609
+    ],
+    "median": 6.681,
+    "minimum": 5.291,
+    "maximum": 8.996
+  },
+  "fourSimulatedTicks": {
+    "firstMs": 7.869,
+    "peakPythonBytes": 95295,
+    "ms": [
+      7.299,
+      11.158,
+      10.868,
+      7.079,
+      10.046,
+      7.305,
+      7.71
+    ],
+    "median": 7.71,
+    "minimum": 7.079,
+    "maximum": 11.158
+  },
+  "atomicUnicode": {
+    "firstMs": 6.984,
+    "peakPythonBytes": 1358579,
+    "ms": [
+      6.534,
+      6.081,
+      7.986,
+      6.378,
+      6.301,
+      6.552,
+      6.416
+    ],
+    "median": 6.416,
+    "minimum": 6.081,
+    "maximum": 7.986
+  },
+  "rejectUnlisted60MiB": {
+    "firstMs": 1.086,
+    "peakPythonBytes": 7557,
+    "ms": [
+      0.7,
+      0.685,
+      0.681,
+      0.668,
+      0.741,
+      0.738,
+      0.778
+    ],
+    "median": 0.7,
+    "minimum": 0.668,
+    "maximum": 0.778
+  },
+  "pins": {
+    "firstMs": 456.451,
+    "peakPythonBytes": 80099,
+    "ms": [
+      480.451,
+      456.31,
+      448.696,
+      483.536,
+      493.305,
+      521.912,
+      458.111
+    ],
+    "median": 480.451,
+    "minimum": 448.696,
+    "maximum": 521.912
+  },
+  "history1000": {
+    "firstMs": 39.246,
+    "peakPythonBytes": 69556,
+    "ms": [
+      34.023,
+      35.254,
+      42.406,
+      36.882,
+      36.699,
+      44.281,
+      38.058
+    ],
+    "median": 36.882,
+    "minimum": 34.023,
+    "maximum": 44.281
+  },
+  "detail": {
+    "firstMs": 48.326,
+    "peakPythonBytes": 203349,
+    "ms": [
+      37.642,
+      34.003,
+      37.465,
+      34.744,
+      38.33,
+      42.751,
+      38.747
+    ],
+    "median": 37.642,
+    "minimum": 34.003,
+    "maximum": 42.751
+  },
+  "sourceIndex": {
+    "firstMs": 0.075,
+    "peakPythonBytes": 1892,
+    "ms": [
+      0.029,
+      0.021,
+      0.018,
+      0.016,
+      0.016,
+      0.017,
+      0.016
+    ],
+    "median": 0.017,
+    "minimum": 0.016,
+    "maximum": 0.029
+  },
+  "plan": {
+    "firstMs": 3.219,
+    "peakPythonBytes": 91203,
+    "ms": [
+      3.241,
+      3.282,
+      3.811,
+      3.361,
+      4.244,
+      3.412,
+      4.232
+    ],
+    "median": 3.412,
+    "minimum": 3.241,
+    "maximum": 4.244
+  },
+  "compile": {
+    "firstMs": 20.201,
+    "peakPythonBytes": 315284,
+    "ms": [
+      20.061,
+      25.862,
+      20.545,
+      20.073,
+      21.488,
+      22.552,
+      26.203
+    ],
+    "median": 21.488,
+    "minimum": 20.061,
+    "maximum": 26.203
+  },
+  "correctionDiff": {
+    "firstMs": 18.001,
+    "peakPythonBytes": 139953,
+    "ms": [
+      19.221,
+      17.839,
+      15.351,
+      17.087,
+      16.637,
+      16.789,
+      15.647
+    ],
+    "median": 16.789,
+    "minimum": 15.351,
+    "maximum": 19.221
+  },
+  "fullExport": {
+    "firstMs": 94.43,
+    "peakPythonBytes": 193447,
+    "ms": [
+      90.709,
+      87.124,
+      90.932,
+      93.271,
+      89.403,
+      101.837,
+      98.296
+    ],
+    "median": 90.932,
+    "minimum": 87.124,
+    "maximum": 101.837
+  }
+}

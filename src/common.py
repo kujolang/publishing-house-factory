@@ -263,9 +263,11 @@ def verify_package(state):
                 m.get('status')!='AWAITING_HUMAN_REVIEW' or m.get('edition')!=edition['id'] or
                 index['edition']!=edition['id'] or m.get('parent')!=edition['parent']):
             raise ValueError('Invalid edition review boundary')
-        for name, checksum in index['files'].items():
-            if Path(name).name!=name or digest(confined(state,'output/pieces/'+name))!=checksum:
-                raise ValueError('Piece changed')
+        pieces = index['files']
+        if not isinstance(pieces,dict) or not pieces or any(Path(name).name!=name for name in pieces):
+            raise ValueError('Invalid piece inventory')
+        if index.get('blocks')!=edition.get('blocks'):
+            raise ValueError('Piece mapping drift')
     pending = {}
     for expected in m['files']:
         if not isinstance(expected, dict) or not isinstance(expected.get('path'), str):
@@ -274,6 +276,12 @@ def verify_package(state):
         if relative in pending:
             raise ValueError(f'Package drift: {relative}')
         pending[relative] = expected
+    if m['schema'].endswith('/v2'):
+        # Compare the two inventories, then hash each retained file once.
+        actual = {path[len('output/pieces/'):]:row.get('sha256')
+                  for path,row in pending.items() if path.startswith('output/pieces/')}
+        if actual != pieces:
+            raise ValueError('Piece inventory changed')
     with closing(iter_package_files(state, pending.keys())) as entries:
         for entry in entries:
             relative = entry['path']

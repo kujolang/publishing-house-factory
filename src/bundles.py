@@ -91,6 +91,7 @@ def export(state, target, mode):
 def verify_bundle(root, checksum):
     root = Path(root)
     path = confined(root, "bundle.json")
+    root = path.parent
     raw = read_bytes(path, 8 * 1024 * 1024)
     require(hashlib.sha256(raw).hexdigest() == checksum, "Inventory checksum differs")
     meta = json.loads(raw)
