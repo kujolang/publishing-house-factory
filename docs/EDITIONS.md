@@ -85,3 +85,9 @@ Use `PUBLISHING_PROVIDER=ollama PUBLISHING_MODEL=qwen3.5:4b` with an installed m
 PUBLISHING_ROLES is a comma-separated allowlist. PUBLISHING_MAX_CALLS, PUBLISHING_DEADLINE and PUBLISHING_TIMEOUT default to 18 attempts, 3600 seconds overall and 480 seconds per call. PUBLISHING_MAX_TOKENS reserves local context capacity across calls, up to 524288 total and 32768 per call. A tight budget may halt work before dispatch. Hosted monetary cost is unknown. Hosted runs refuse a supplied PUBLISHING_MAX_COST or token ceiling because strict enforcement is unavailable. Preserve the configured policy for resume. Cache hits require matching role, provider, model, task, schema, data and digests. The two main model review loops allow two revisions each. Rejected source extractions have their own two-repair allowance.
 
 Start a read-only stdio client with `python3 src/inspection_mcp.py`. The three queries house_inspect, house_trace and house_diff share verified identifiers with the CLI. They omit raw copy. See the [inspection skill](../skills/publishing-house/SKILL.md).
+
+### Solo owner
+
+After an independent agent has supplied attributable feedback, run
+`python3 src/factory.py solo-review RUN --owner "Owner name" --agent editor-id`.
+Repeat --agent for multiple reviewers. This read-only check requires full piece and scope coverage by the named reviewers, verifies BluePencil history, and rejects owner or writer conflicts, dissent and withdrawal. The operator declares agent identity. Local names are not authentication. The result remains approval_required with publication disabled. Only the human owner can authorize the exact launch package in Product Launch Factory.

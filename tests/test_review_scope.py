@@ -92,3 +92,31 @@ class ReviewCoverage(unittest.TestCase):
                         "packageSha256": "example",
                     },
                 )
+
+
+class SoloReview(unittest.TestCase):
+    def test_exact_independent_coverage(self):
+        from reviews import solo_review
+        data = {"pieces": {"story": {"channel": "article"}}}
+        package = dict(edition="abc", packageSha256="sha", status="approval_required",
+                       publicationEnabled=False)
+        row = dict(id="r", writer="author", reviewer="critic", scope="primary",
+                   pieces=["story"], verdict="pass", findings=[])
+        with tempfile.TemporaryDirectory() as work, patch("reviews.load", return_value=data), \
+                patch("reviews.current", return_value=package), \
+                patch("reviews.history", return_value=[row]) as history:
+            state = Path(work)
+            result = solo_review(state, "Owner", ["critic"])
+            self.assertFalse(result["publicationEnabled"])
+            self.assertEqual(result["status"], "approval_required")
+            for owner, reviewers in [("Critic", ["critic"]), ("Owner", ["other"]),
+                                     ("Owner", ["critic", "author"])]:
+                with self.assertRaises(ValueError):
+                    solo_review(state, owner, reviewers)
+            history.return_value.append(dict(row, reviewer="second", verdict="revise"))
+            with self.assertRaises(ValueError):
+                solo_review(state, "Owner", ["critic"])
+            history.return_value.pop()
+            (state / "withdrawal.json").touch()
+            with self.assertRaises(ValueError):
+                solo_review(state, "Owner", ["critic"])

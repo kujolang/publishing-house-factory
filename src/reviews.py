@@ -182,3 +182,28 @@ def withdraw(state, checksum, reason, source=None):
     else:
         write(path, notice)
     return notice
+
+
+def solo_review(state, owner, agents):
+    """Project existing independent feedback without approving the edition."""
+    data = load(state)
+    package = current(state)
+    require(package.get("edition") and not (state / "withdrawal.json").exists(),
+            "Expected a current authored edition")
+    feedback = history(state, package["packageSha256"])
+    identities = {identifier(name).casefold() for name in agents}
+    writers = {row["writer"].strip().casefold() for row in feedback}
+    require(owner.strip() and owner.strip().casefold() not in identities
+            and not identities.intersection(writers), "Use independent agents")
+    selected = [row for row in feedback if row["reviewer"].casefold() in identities]
+    require(selected and not missing_reviews(data, selected)
+            and all(row["verdict"] == "pass" and not row["findings"] for row in feedback),
+            "Incomplete or disputed independent review")
+    return {
+        **package,
+        "reviewerType": "agent",
+        "feedback": [
+            {key: row[key] for key in ("id", "reviewer", "writer", "scope", "pieces")}
+            for row in selected
+        ],
+    }

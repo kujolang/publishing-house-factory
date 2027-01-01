@@ -417,6 +417,10 @@ def main():
     review=sub.add_parser('feedback',help='Record attributable local editorial feedback against a verified package')
     review.add_argument('run')
     review.add_argument('file')
+    solo=sub.add_parser('solo-review',help='Verify named independent agent feedback without granting approval')
+    solo.add_argument('run')
+    solo.add_argument('--owner',required=True)
+    solo.add_argument('--agent',action='append',required=True)
     sub.add_parser('inspect').add_argument('run')
     explain=sub.add_parser('explain-claim')
     explain.add_argument('run')
@@ -464,6 +468,9 @@ def main():
         with runner_lock(state):
             if not all(x['ok'] for x in dependency_checks()): raise ValueError('Verify pinned dependencies')
             result=reviews.record(state,read(a.file,256000))
+    elif a.command=='solo-review':
+        import reviews
+        result=reviews.solo_review(run_path(a.run),a.owner,a.agent)
     elif a.command=='inspect': result=inspectors.overview(run_path(a.run))
     elif a.command=='diff': result=inspectors.compare(run_path(a.old),run_path(a.new))
     elif a.command=='explain-claim': result=inspectors.explain(run_path(a.run),a.claim)
