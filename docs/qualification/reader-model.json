@@ -1,0 +1,29 @@
+{
+  "mode": "independent local model, no human approval",
+  "receipt": {
+    "proposal": {
+      "changedMeaning": [
+        "Email subject",
+        "Social post",
+        "Book",
+        "Alternate post"
+      ],
+      "reason": "These passages alter the specific scope by generalizing attendance to 'every event' or removing the single-branch constraint, whereas the source and Spanish translation strictly limit the claim to one pilot at one location.",
+      "spanishScope": "Preserved"
+    },
+    "usage": {
+      "prompt_eval_count": 951,
+      "eval_count": 76
+    },
+    "role": "copy-chief",
+    "model": "qwen3.5:4b",
+    "provider": "ollama",
+    "roleSha256": "a8fe67e4fa48f75d9669028a4f1e5c8f527ca8b104e8491ee844de1044eb94df",
+    "requestSha256": "7b31ae1861032ae2a5921e6c726e8ce36936bb2f1ec22ce6260d95160c4e0096",
+    "proposalSha256": "7ddacf169041620ef99294d564de8b32c7ce9593bb63f9ff911f4f0104c958e0",
+    "durationSeconds": 61.068,
+    "attempt": 1,
+    "cost": 0,
+    "externalPublication": false
+  }
+}

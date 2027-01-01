@@ -196,6 +196,13 @@ def ledger(claims, sources):
                 any(c["text"] in link["quote"] for link in links),
                 "Quotation differs from source",
             )
+            require(
+                any(
+                    c["text"] + " " + c["qualification"] in link["quote"]
+                    for link in links
+                ),
+                "Qualification must remain verbatim alongside a quotation. Use paraphrase for editorial wording.",
+            )
         if c["kind"] == "calculation":
             calc = c["calculation"]
             fields(calc, "operation operands units period")
@@ -235,6 +242,7 @@ def expand(template, claims):
     parts = []
     spans = []
     offset = 0
+    require(template.count("{{") <= 64, "Too many claim references in one passage")
     for match in TOKEN.finditer(template):
         key = match[1]
         require(key in claims, "Unknown claim " + key)
@@ -242,6 +250,7 @@ def expand(template, claims):
         parts.append(template[offset : match.start()])
         pos = sum(map(len, parts))
         text = claim["text"] + " " + claim["qualification"]
+        require(pos + len(text) <= 64000, "Expanded block too long")
         parts.append(text)
         spans.append(
             {
@@ -431,13 +440,38 @@ def prepare(path, parent=None):
         image = {**a, "sha256": sha(raw)}
         for name in ("caption", "alt"):
             image[name], image[name + "Spans"] = expand(a[name], claims)
+            require(
+                not any(
+                    term.casefold() in image[name].casefold()
+                    for term in pack["forbidden"]
+                ),
+                "Forbidden promise in image " + key,
+            )
+            if re.search(r"\d", TOKEN.sub("", a[name])):
+                flags.append(
+                    {
+                        "block": a["block"],
+                        "reason": "Check undeclared number in " + name,
+                    }
+                )
             for span in image[name + "Spans"]:
                 reuses[span["claim"]].append(a["block"])
         assets.append(image)
         block["image"] = identity(image)
         block["digest"] = identity({k: v for k, v in block.items() if k != "digest"})
+    claims = {k: v for k, v in claims.items() if reuses[k]}
+    reuses = {k: list(dict.fromkeys(v)) for k, v in reuses.items() if v}
     for key, piece in pieces.items():
         selected = [x for x in blocks if x["piece"] == key]
+        attached = [img for img in assets if img["block"] in piece["blocks"]]
+        size = len("\n\n".join(x["text"] for x in selected)) + sum(
+            len(img["caption"]) + len(img["alt"]) + len(img["credit"]) + 3
+            for img in attached
+        )
+        require(
+            size <= pack["limits"][piece["channel"]],
+            "Channel limit including figure exceeded for " + key,
+        )
         if piece["channel"] == "email":
             for field in ("subject", "preheader"):
                 require(

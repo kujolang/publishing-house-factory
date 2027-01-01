@@ -22,6 +22,16 @@ def edition(state, brief):
     checksum = data.pop("id")
     require(identity(data) == checksum == brief["edition"], "Edition identity changed")
     data["id"] = checksum
+    compiler = identity(
+        {
+            f: sha((Path(__file__).parent / f).read_bytes())
+            for f in ("editions.py", "desk.py", "books.py")
+        }
+    )
+    require(
+        compiler == data["compiler"],
+        "Compiler changed. Preserve this edition and begin a fresh run.",
+    )
     require(
         digest(confined(state, "input/manuscript.md")) == data["manuscriptSha256"]
         and identity(read(confined(state, "input/commission.json")))
