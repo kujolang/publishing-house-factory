@@ -29,6 +29,7 @@ def check(rows, strict):
     titles = criteria()
     if [x["id"] for x in rows] != list(range(1, 19)):
         raise ValueError("Missing, reordered or duplicate criteria")
+    checked = set()
     for title, row in zip(titles, rows):
         status = row["status"]
         counts[status] += 1
@@ -56,7 +57,8 @@ def check(rows, strict):
                 or hashlib.sha256(file.read_bytes()).hexdigest() != sha
             ):
                 raise ValueError(f"Stale evidence for {title}")
-        if strict and status == "PASS":
+        if strict and status == "PASS" and row["commit"] not in checked:
+            checked.add(row["commit"])
             subprocess.run(
                 [
                     "git",
@@ -70,6 +72,8 @@ def check(rows, strict):
                     "web",
                     "packs",
                     "tests",
+                    "skills",
+                    ".github",
                     "examples",
                     "sources.lock.json",
                     "package*.json",
