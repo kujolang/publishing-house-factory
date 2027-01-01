@@ -13,6 +13,9 @@
     "doctor": "python3 src/factory.py doctor",
     "factory": "python3 src/factory.py",
     "start": "python3 src/factory.py serve",
+    "mcp": "python3 src/inspection_mcp.py",
+    "acceptance": "python3 scripts/acceptance.py",
+    "qualify": "python3 scripts/acceptance.py --strict",
     "test": "python3 -m unittest discover -s tests -v",
     "verify": "npm test && python3 scripts/check_docs.py"
   },
