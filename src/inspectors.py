@@ -113,6 +113,10 @@ def overview(state, details=False):
     if (state / "provider-budget.json").exists():
         result["calls"] = read(confined(state, "provider-budget.json"))["attempts"]
         result["cost"] = marker["providerPolicy"]["cost"]
+    budget = confined(state, "consultation/provider-budget.json")
+    if budget.exists():
+        result["advisoryCalls"] = read(budget)["attempts"]
+        result["calls"] += result["advisoryCalls"]
     if status != "approval_required":
         result["next"] = "npm run factory -- reconcile " + state.name
         return result

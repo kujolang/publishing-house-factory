@@ -411,6 +411,9 @@ def main():
     init.add_argument('--audience',required=True)
     init.add_argument('--voice',default='Plain, concise and specific.')
     init.add_argument('--source',metavar=('ID','FILE','HTTPS_URL'),nargs=3,action='append',required=True)
+    consultation=sub.add_parser('consult',help='Ask the selected piece’s local specialist for suggestions')
+    consultation.add_argument('run')
+    consultation.add_argument('piece')
     review=sub.add_parser('feedback',help='Record attributable local editorial feedback against a verified package')
     review.add_argument('run')
     review.add_argument('file')
@@ -449,6 +452,12 @@ def main():
     if a.command=='serve': serve(a.port);return 0
     import inspectors, bundles, intake
     if a.command=='init': result=intake.create(a.path,a.idea,a.audience,a.voice,a.source)
+    elif a.command=='consult':
+        from consult import consult
+        state=run_path(a.run)
+        with runner_lock(state):
+            if not all(x['ok'] for x in dependency_checks()):raise ValueError('Verify pinned dependencies')
+            result=consult(state,a.piece)
     elif a.command=='feedback':
         import reviews
         state=run_path(a.run)

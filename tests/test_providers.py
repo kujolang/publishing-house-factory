@@ -145,3 +145,10 @@ class Providers(unittest.TestCase):
             write(target, {**json.loads(target.read_bytes()), "provider": "codex"})
             with self.assertRaisesRegex(ValueError, "cache"):
                 self.call()
+
+    def test_consult_never_falls_back_to_hosted(self):
+        from consult import consult
+
+        with patch.dict(os.environ, PUBLISHING_PROVIDER="codex"):
+            with self.assertRaisesRegex(ValueError, "explicit local"):
+                consult(self.root, "letter")

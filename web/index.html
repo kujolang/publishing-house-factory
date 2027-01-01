@@ -61,7 +61,7 @@ const meta=await read(target,'input/brief.json');
 if(meta.edition){
  const desk=await fetch('/api/desk/'+encodeURIComponent(target)).then(r=>r.json());
  if(selected!==target)return;
- const next=JSON.stringify([sig,desk.hashStatus,desk.feedback?.map(x=>x.id),desk.status]);
+ const next=JSON.stringify([sig,desk.hashStatus,desk.feedback?.map(x=>x.id),desk.status,desk.calls]);
  if(data?.authored&&signature===next)return;
  data={run,authored:true};signature=next;showEdition(run,desk);return;
 }
