@@ -43,7 +43,7 @@
     "observed": "Idea intake created a validated v1 commission without a request. The four authored sidecars produced plans before execution.",
     "artifacts": {
       "docs/qualification/checks.json": "fb325f4c97b947568bbc7ba313ddab45ea2fc0d80ed1a2f43b0096dac15f64d8",
-      "docs/EDITIONS.md": "05c4d21ade87a37f613389b50dc1e8c1b7d500e3bbfe7f7352ad213eb31da801"
+      "docs/EDITIONS.md": "ac8c1e711556252990ba5c1f848086562dc6ec31ea58c0eac5f5045282acde65"
     },
     "skips": 0,
     "limitation": "Evidence extraction for hosted v1 runs comes after the plan."
@@ -234,7 +234,7 @@
     "artifacts": {
       "docs/qualification/checks.json": "fb325f4c97b947568bbc7ba313ddab45ea2fc0d80ed1a2f43b0096dac15f64d8",
       "docs/qualification/correction.json": "328094638c695f04f6bf9585ad80024922b2984cb90a0901ee77dfa933534b74",
-      "docs/EDITIONS.md": "05c4d21ade87a37f613389b50dc1e8c1b7d500e3bbfe7f7352ad213eb31da801"
+      "docs/EDITIONS.md": "ac8c1e711556252990ba5c1f848086562dc6ec31ea58c0eac5f5045282acde65"
     },
     "skips": 0,
     "limitation": "Redaction cannot substantiate source claims. Legacy exports are limited to summaries."
