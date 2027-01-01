@@ -306,7 +306,7 @@ PREVIEWS={
     *(f'proposals/{key}-v{version}.json' for key in ('review','package-review') for version in range(1,4)),
 }
 FLOOR_CSP="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
-ARTIFACT_CSP="default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; sandbox"
+ARTIFACT_CSP="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; sandbox"
 
 
 class FloorServer(ThreadingHTTPServer):
@@ -369,13 +369,13 @@ def serve(port):
                         body=b'{"hashStatus":"unverified"}'
                 elif route.startswith('/artifact/'):
                     _,_,run,relative=route.split('/',3)
-                    if relative not in PREVIEWS and not re.fullmatch(r'output/pieces/[a-z0-9-]{1,80}\.(?:md|txt|html|epub|json)',relative):
+                    if relative not in PREVIEWS and not re.fullmatch(r'output/pieces/[a-z0-9-]{1,80}\.(?:md|txt|html|epub|json|png)',relative):
                         self.send_error(404)
                         return
                     p=confined(run_path(run),relative)
                     body=read_bytes(p,32*1024*1024 if p.suffix=='.epub' else 8*1024*1024 if p.suffix=='.json' else 2000000)
                     if p.suffix!='.json':
-                        mime={'.html':'text/html; charset=utf-8','.epub':'application/epub+zip'}.get(p.suffix,'text/plain; charset=utf-8')
+                        mime={'.html':'text/html; charset=utf-8','.epub':'application/epub+zip','.png':'image/png'}.get(p.suffix,'text/plain; charset=utf-8')
                 else:
                     self.send_error(404)
                     return

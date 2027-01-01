@@ -5,18 +5,18 @@
 
 #reviews,#outputs{overflow-wrap:anywhere}.reader{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);gap:18px;align-items:start}
 .page,.rail{border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,36px);min-width:0;overflow-wrap:anywhere}
-.page{background:#f7f3e9;color:#27221e}.rail{background:var(--panel);position:sticky;top:12px}
+.page{background:#f7f3e9;color:#27221e}.rail{background:var(--panel);position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
 .reader button,.page button{white-space:normal;text-align:left;cursor:pointer;overflow-wrap:anywhere}
 .line{display:block;width:100%;font:19px/1.55 Georgia,serif;color:inherit;background:none;border:0;border-left:3px solid transparent;padding:10px 12px;margin:6px 0;white-space:pre-line!important}
 .line[aria-pressed=true]{border-color:#965223;background:#ecdfc8}
 .line small{display:block;font:600 11px/1.6 system-ui;text-transform:uppercase;letter-spacing:.09em;color:#715439}
 .rail blockquote{margin:15px 0;padding:18px;background:#27282c;border-left:2px solid #e9bc78;line-height:1.65}
 .rail mark{background:#f2d79b;color:#211910}.rail .action{margin:4px 4px 4px 0}
-.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0}.filters select{max-width:100%}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0}.filters select{max-width:100%}#notice:empty{display:none}#outputs select{max-width:100%}
 .compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;line-height:1.6;margin:12px 0}
 .compare del,.compare ins{padding:12px;text-decoration:none;border-radius:6px;background:#4c302e}.compare ins{background:#1f443a}
 :focus-visible{outline:3px solid #48a3d3;outline-offset:3px}
-@media(max-width:760px){.reader,.compare{grid-template-columns:1fr}.rail{position:static}.line{font-size:17px}}
+@media(max-width:760px){.reader,.compare{grid-template-columns:1fr}.rail{position:static;max-height:none}.line{font-size:17px}}
 </style></head><body>
 <header><div class="brand"><b>Kujo</b><span>PUBLISHING HOUSE</span></div><label class="run-picker">Campaign <select id="run-picker" aria-label="Choose campaign"><option>Loading…</option></select></label></header>
 <main><div class="hero"><div><div class="eyebrow" id="run-context">Factory floor</div><h1 id="headline">One brief. A whole campaign.</h1><p id="subhead" class="muted">Follow the sources, the writers and the edits. Review every piece before it reaches your audience.</p></div><span id="status" class="pill">Loading evidence</span></div>
