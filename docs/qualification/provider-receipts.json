@@ -1,0 +1,252 @@
+{
+  "example": "examples/videoops-launch.json",
+  "hosted": {
+    "commit": "f21e6da6bf182705291981b38342c465772b1016",
+    "run": "20270101-053018-e19ae6aa",
+    "manifest": "7d3946bc4c75cb49d929f728700bcdbd29e46d83130711c278c23ae7714c5d7e",
+    "result": "approval_required",
+    "receipts": {
+      "adaptations-revision-v2": {
+        "provider": "codex",
+        "model": "account-default",
+        "role": "franchise-adaptation-editor",
+        "roleSha256": "b9b49c89809795cedfe68e6e2b6b0e678f0fb0ab538fdfd5837b99abcb3e103e",
+        "requestSha256": "b5815db2d0315a4efa595ff6d651ac3d4ff4b4ea2b6e46f5f1350d61035014ba",
+        "proposalSha256": "d48f1c42b70304c86256f9c7de6cfebbac495ec81b040db6c50768f6303885cd",
+        "durationSeconds": 33.241,
+        "usage": [
+          {
+            "input_tokens": 21076,
+            "cached_input_tokens": 0,
+            "output_tokens": 1679,
+            "reasoning_output_tokens": 74
+          }
+        ],
+        "attempt": 8,
+        "cost": null,
+        "externalPublication": false
+      },
+      "adaptations-revision-v3": {
+        "provider": "codex",
+        "model": "account-default",
+        "role": "franchise-adaptation-editor",
+        "roleSha256": "b9b49c89809795cedfe68e6e2b6b0e678f0fb0ab538fdfd5837b99abcb3e103e",
+        "requestSha256": "e1167447a01ef4789760ec854e32f988094ba4500019ac2fcc188ccfeb902440",
+        "proposalSha256": "8da07a31d5d00896cf83a95c381f557d2b575ab9190d04132624e87b0e5960e8",
+        "durationSeconds": 34.367,
+        "usage": [
+          {
+            "input_tokens": 21143,
+            "cached_input_tokens": 0,
+            "output_tokens": 1731,
+            "reasoning_output_tokens": 84
+          }
+        ],
+        "attempt": 10,
+        "cost": null,
+        "externalPublication": false
+      },
+      "adaptations": {
+        "provider": "codex",
+        "model": "account-default",
+        "role": "franchise-adaptation-editor",
+        "roleSha256": "b9b49c89809795cedfe68e6e2b6b0e678f0fb0ab538fdfd5837b99abcb3e103e",
+        "requestSha256": "2c7a4144f04883955427df113100abd03479fa45dd950023c53d58e4ac8c1a9e",
+        "proposalSha256": "fee74bd8114bbec9a141c1031c1219855b644e5c8df46791cc7ed461569a0e9a",
+        "durationSeconds": 32.376,
+        "usage": [
+          {
+            "input_tokens": 16222,
+            "cached_input_tokens": 0,
+            "output_tokens": 1628,
+            "reasoning_output_tokens": 109
+          }
+        ],
+        "attempt": 6,
+        "cost": null,
+        "externalPublication": false
+      },
+      "article-v1": {
+        "provider": "codex",
+        "model": "account-default",
+        "role": "technical-editor-writer",
+        "roleSha256": "a414e290af3c731b37f7c035edc8ae4252573fb2e6589e6f7e2455878e446497",
+        "requestSha256": "8864af5f57fe003b5e1a1e9b0dd0024b7002860ff34db4714c21868e38f4388e",
+        "proposalSha256": "4999006a7140ad31aecb04212152558a0cae39245f1eea53f81ec8c1a289bf01",
+        "durationSeconds": 22.858,
+        "usage": [
+          {
+            "input_tokens": 18941,
+            "cached_input_tokens": 0,
+            "output_tokens": 1084,
+            "reasoning_output_tokens": 156
+          }
+        ],
+        "attempt": 4,
+        "cost": null,
+        "externalPublication": false
+      },
+      "commission": {
+        "provider": "codex",
+        "model": "account-default",
+        "role": "commissioning-editor",
+        "roleSha256": "13d976d0592ee7ecac115f8e55e8a21501964fc755d5df632c3fb8fe506b7292",
+        "requestSha256": "ad9bcf61713eb765d4154f2ba553e8ecabd54160e9de63e46ee6c1d42cf9a13a",
+        "proposalSha256": "7b8c5d10898a5f2a1aa84dba0c7794b456445d15e6cbd8ce31be331a5bcae056",
+        "durationSeconds": 19.967,
+        "usage": [
+          {
+            "input_tokens": 16211,
+            "cached_input_tokens": 0,
+            "output_tokens": 595,
+            "reasoning_output_tokens": 51
+          }
+        ],
+        "attempt": 1,
+        "cost": null,
+        "externalPublication": false
+      },
+      "evidence-repair-1": {
+        "provider": "codex",
+        "model": "account-default",
+        "role": "standards-evidence-editor",
+        "roleSha256": "f848048591b55ec84b285a144f2b87c5727bc300ca9ffa0a01a3d2a82de1b515",
+        "requestSha256": "40ee3aa95e42194c14c5e02d7be7cf99eab559f9384df1653af0d9d9f2c06b5e",
+        "proposalSha256": "6e42f3a881dd56e98029b980ef4498ea067b9707b344f181951cceb6f7930f79",
+        "durationSeconds": 47.664,
+        "usage": [
+          {
+            "input_tokens": 18242,
+            "cached_input_tokens": 0,
+            "output_tokens": 2417,
+            "reasoning_output_tokens": 329
+          }
+        ],
+        "attempt": 3,
+        "cost": null,
+        "externalPublication": false
+      },
+      "evidence": {
+        "provider": "codex",
+        "model": "account-default",
+        "role": "standards-evidence-editor",
+        "roleSha256": "f848048591b55ec84b285a144f2b87c5727bc300ca9ffa0a01a3d2a82de1b515",
+        "requestSha256": "5e18f156f5238eff20d5fc9ed93df83a810252df29cef7e87bc58532c896c596",
+        "proposalSha256": "fd3b7adf328771bd8928b17affe047e5c75fe69709321b4c73660454398efc25",
+        "durationSeconds": 45.678,
+        "usage": [
+          {
+            "input_tokens": 17152,
+            "cached_input_tokens": 0,
+            "output_tokens": 2161,
+            "reasoning_output_tokens": 214
+          }
+        ],
+        "attempt": 2,
+        "cost": null,
+        "externalPublication": false
+      },
+      "package-review-v1": {
+        "provider": "codex",
+        "model": "account-default",
+        "role": "copy-chief",
+        "roleSha256": "a8fe67e4fa48f75d9669028a4f1e5c8f527ca8b104e8491ee844de1044eb94df",
+        "requestSha256": "8bb7644e81b9b22a808f6ce71a1ea47240cffec6cc04c025762b8f676880e29e",
+        "proposalSha256": "964ec8ec01ea5bdaed4901d73328958608fd9d3438a49acb783545b28b35b4ef",
+        "durationSeconds": 23.855,
+        "usage": [
+          {
+            "input_tokens": 18975,
+            "cached_input_tokens": 0,
+            "output_tokens": 1150,
+            "reasoning_output_tokens": 991
+          }
+        ],
+        "attempt": 7,
+        "cost": null,
+        "externalPublication": false
+      },
+      "package-review-v2": {
+        "provider": "codex",
+        "model": "account-default",
+        "role": "copy-chief",
+        "roleSha256": "a8fe67e4fa48f75d9669028a4f1e5c8f527ca8b104e8491ee844de1044eb94df",
+        "requestSha256": "52b31726a605a19f3d97e4dff2d29eb68581209499682a071c73c4105bb48c1c",
+        "proposalSha256": "19fe0fde831b3dfbf8609163c2e85b3350d84cf48568253255e379930adbbee8",
+        "durationSeconds": 14.786,
+        "usage": [
+          {
+            "input_tokens": 19061,
+            "cached_input_tokens": 0,
+            "output_tokens": 656,
+            "reasoning_output_tokens": 516
+          }
+        ],
+        "attempt": 9,
+        "cost": null,
+        "externalPublication": false
+      },
+      "package-review-v3": {
+        "provider": "codex",
+        "model": "account-default",
+        "role": "copy-chief",
+        "roleSha256": "a8fe67e4fa48f75d9669028a4f1e5c8f527ca8b104e8491ee844de1044eb94df",
+        "requestSha256": "63f998896e678cdde9097276b719386512c3e22cec4586a3f865a41c12d96863",
+        "proposalSha256": "4a18a9cc3c6a411975117638c4c9463377e59cd9f8dfdf6df44e9ddfa7f60c59",
+        "durationSeconds": 14.486,
+        "usage": [
+          {
+            "input_tokens": 19105,
+            "cached_input_tokens": 0,
+            "output_tokens": 594,
+            "reasoning_output_tokens": 516
+          }
+        ],
+        "attempt": 11,
+        "cost": null,
+        "externalPublication": false
+      },
+      "review-v1": {
+        "provider": "codex",
+        "model": "account-default",
+        "role": "standards-evidence-editor",
+        "roleSha256": "f848048591b55ec84b285a144f2b87c5727bc300ca9ffa0a01a3d2a82de1b515",
+        "requestSha256": "2f9b5b2e5cb1eefeeb41f9788a918e87277d443f9dc3e93cb3cef0ba848baff6",
+        "proposalSha256": "873ac40affe04d00e6756447bd9e1a7aef03174ec0f63bd93982688fd01da430",
+        "durationSeconds": 13.619,
+        "usage": [
+          {
+            "input_tokens": 19399,
+            "cached_input_tokens": 0,
+            "output_tokens": 593,
+            "reasoning_output_tokens": 516
+          }
+        ],
+        "attempt": 5,
+        "cost": null,
+        "externalPublication": false
+      }
+    }
+  },
+  "local": {
+    "scope": "one structured commissioning proposal only",
+    "run": "20270101-052706-30ebdb87",
+    "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "receipt": {
+      "provider": "ollama",
+      "model": "qwen3.5:4b",
+      "role": "commissioning-editor",
+      "roleSha256": "13d976d0592ee7ecac115f8e55e8a21501964fc755d5df632c3fb8fe506b7292",
+      "requestSha256": "7611199ba87d2c523c6de5c133887f06f83111eb842db6dc63ae59dc11b4274a",
+      "proposalSha256": "90a63a2eb1e7754cdd78dc0a9b6bd191ad23d0aaf97ef81a6e2cac90dcced844",
+      "durationSeconds": 259.852,
+      "usage": {
+        "prompt_eval_count": 1096,
+        "eval_count": 312
+      },
+      "attempt": 1,
+      "cost": 0,
+      "externalPublication": false
+    }
+  }
+}

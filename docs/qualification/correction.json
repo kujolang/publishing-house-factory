@@ -1,0 +1,105 @@
+{
+  "jobs": [
+    {
+      "run": "20270101-053837-08094096",
+      "status": "approval_required",
+      "durationThisInvocationSeconds": 8.104,
+      "externalEffect": false,
+      "packageSha256": "6c7ba4db4d59f4f16dc82ec3f4a85e73dcee8c955df2b3cbe1b2f790eb4c6010",
+      "package": "output/package.json"
+    },
+    {
+      "run": "20270101-053848-bd7686c6",
+      "status": "approval_required",
+      "durationThisInvocationSeconds": 7.366,
+      "externalEffect": false,
+      "packageSha256": "54e11484f96138e7d4995a5979bc0967751ef99ac5c31feb27929eaa2bbf2b8c",
+      "package": "output/package.json"
+    }
+  ],
+  "reused": [
+    "invite.html",
+    "invite.md",
+    "listening.html",
+    "listening.md"
+  ],
+  "delta": {
+    "from": "1c7d3ada9a08f677f6e569295a9a1f9016143cac1613540a5ed0ffe91f50082e",
+    "to": "8ac72d3ada935946a1325b50babfc7f2b576a7ebf306dbb2ff623b0c6222d2f6",
+    "changed": {
+      "headline": {
+        "before": "# Library night \u2022 42 people attended a pilot at one branch",
+        "after": "# Library night \u2022 24 people attended a pilot at one branch",
+        "reason": "content or supporting evidence",
+        "piece": "article"
+      },
+      "lead": {
+        "before": "At Linden Library, 42 people attended a pilot at one branch.",
+        "after": "At Linden Library, 24 people attended a pilot at one branch.",
+        "reason": "content or supporting evidence",
+        "piece": "article"
+      },
+      "letter": {
+        "before": "Dear neighbours, During our trial, 42 people attended a pilot at one branch.",
+        "after": "Dear neighbours, During our trial, 24 people attended a pilot at one branch.",
+        "reason": "content or supporting evidence",
+        "piece": "letter"
+      },
+      "mic": {
+        "before": "At Linden Library, 42 people attended a pilot at one branch.",
+        "after": "At Linden Library, 24 people attended a pilot at one branch.",
+        "reason": "content or supporting evidence",
+        "piece": "radio"
+      },
+      "photo": {
+        "before": "Reading room \u2022 42 people attended a pilot at one branch.",
+        "after": "Reading room \u2022 24 people attended a pilot at one branch.",
+        "reason": "content or supporting evidence",
+        "piece": "visit"
+      },
+      "pilot": {
+        "before": "In this fictional example, 42 people attended a pilot at one branch. Keep the place and scale with the number.",
+        "after": "In this fictional example, 24 people attended a pilot at one branch. Keep the place and scale with the number.",
+        "reason": "content or supporting evidence",
+        "piece": "counting"
+      },
+      "post": {
+        "before": "Linden Library \u2022 42 people attended a pilot at one branch. What should we try next?",
+        "after": "Linden Library \u2022 24 people attended a pilot at one branch. What should we try next?",
+        "reason": "content or supporting evidence",
+        "piece": "report"
+      },
+      "subject": {
+        "before": "Library night \u2022 42 people attended a pilot at one branch",
+        "after": "Library night \u2022 24 people attended a pilot at one branch",
+        "reason": "content or supporting evidence",
+        "piece": "letter"
+      },
+      "web": {
+        "before": "The library trial \u2022 42 people attended a pilot at one branch.",
+        "after": "The library trial \u2022 24 people attended a pilot at one branch.",
+        "reason": "content or supporting evidence",
+        "piece": "visit"
+      }
+    },
+    "unchanged": [
+      "book",
+      "close",
+      "context",
+      "invite",
+      "listen",
+      "preview",
+      "question",
+      "short"
+    ],
+    "staleClaims": [
+      "count"
+    ],
+    "freshReviewRequired": true
+  },
+  "verifier": "03f1d8c9cb7f12a619f859dbcd76edb7d70d10fa615e4882ffc6e6b34153bae4",
+  "bundles": {
+    "full": "5f2f9ce8af078dd191344941c9d77e8c9e36bc7d58b5ca087ab91bff7cadfbb7",
+    "redacted": "fdb7c380de46942b82182f74517c9bb2a03f1ee6f22dae1aea9a9abb81d473e0"
+  }
+}
