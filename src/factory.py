@@ -102,14 +102,25 @@ def run_path(name):
     return confined(RUNS,identifier(name))
 
 
-def initialize(brief_path):
-    brief,sources=validate_brief(brief_path)
+def prepare_input(path,parent=None):
+    from editions import SCHEMA,prepare
+    p=Path(path).absolute()
+    if read(confined(p.parent,p.name),256000).get('schema')==SCHEMA:
+        return prepare(p,parent)
+    if parent: raise ValueError('Revision needs a v2 commission')
+    return (*validate_brief(p),{})
+
+
+def initialize(brief_path,parent=None):
+    brief,sources,extras=prepare_input(brief_path,parent)
     if not all(check['ok'] for check in dependency_checks()):
         raise ValueError('Run npm run setup to restore the pinned dependencies')
     name=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%d-%H%M%S')+'-'+uuid.uuid4().hex[:8]
     state=run_path(name)
     state.mkdir(parents=True,mode=0o700)
     try:
+        for name,value in extras.items():
+            write(state/'input'/name,value)
         return capture(state,brief,sources)
     except BaseException:
         shutil.rmtree(state)
@@ -118,6 +129,8 @@ def initialize(brief_path):
 
 def capture(state,brief,sources):
     write(state/'input/brief.json',brief)
+    for source in sources:
+        source.setdefault('capturedAt',now())
     write(state/'input/sources.json',sources)
     for s in sources: write(state/s['preservedPath'],s['text'].encode('utf-8'))
     h=load_operator().House(state,DEPS)
@@ -132,7 +145,7 @@ def capture(state,brief,sources):
     h.intake('local-campaign',[str(state/s['preservedPath']) for s in sources],None,'campaign','normal',brief['title'])
     plan=write(state/'input/plan.json',{'schema_name':'publishing-house.editorial-plan','id':'campaign-plan','kind':'campaign','items':[{'id':'campaign','publication':'local-campaign','type':'campaign','title':brief['title'],'source':str(state/'input/brief.json')}]})
     h.import_plan(plan)
-    write(state/'factory.json',{'schema':'kujo.publishing-house-factory.run/v1','startedAt':now(),'mode':'live','sourcesLockSha256':digest(ROOT/'sources.lock.json'),'publicationEnabled':False,
+    write(state/'factory.json',{'schema':'kujo.publishing-house-factory.run/v1','startedAt':now(),'mode':'authored' if 'edition' in brief else 'live','sourcesLockSha256':digest(ROOT/'sources.lock.json'),'publicationEnabled':False,
         'inputSha256':{
             'brief':digest(state/'input/brief.json'),
             'sources':digest(state/'input/sources.json'),
@@ -369,6 +382,24 @@ def main():
     parser=argparse.ArgumentParser(description='Sourced briefs to local editorial packages; no external publication.')
     sub=parser.add_subparsers(dest='command',required=True)
     sub.add_parser('doctor');sub.add_parser('status')
+    sub.add_parser('inspect').add_argument('run')
+    explain=sub.add_parser('explain-claim')
+    explain.add_argument('run')
+    explain.add_argument('claim')
+    diff=sub.add_parser('diff')
+    diff.add_argument('old')
+    diff.add_argument('new')
+    export=sub.add_parser('export')
+    export.add_argument('run')
+    export.add_argument('directory')
+    export.add_argument('--mode',choices=['full','redacted','diagnostic'],default='redacted')
+    bundle=sub.add_parser('verify-bundle')
+    bundle.add_argument('directory')
+    bundle.add_argument('sha256')
+    sub.add_parser('plan').add_argument('brief')
+    r=sub.add_parser('revise')
+    r.add_argument('run')
+    r.add_argument('brief')
     sub.add_parser('run').add_argument('brief')
     sub.add_parser('resume').add_argument('run')
     sub.add_parser('verify').add_argument('run')
@@ -377,7 +408,16 @@ def main():
     if a.command=='doctor':
         result=doctor();print(json.dumps(result,indent=2));return 0 if result['ok'] else 1
     if a.command=='serve': serve(a.port);return 0
-    if a.command=='status': result=status()
+    import inspectors, bundles
+    if a.command=='inspect': result=inspectors.current(run_path(a.run))
+    elif a.command=='diff': result=inspectors.compare(run_path(a.old),run_path(a.new))
+    elif a.command=='explain-claim': result=inspectors.explain(run_path(a.run),a.claim)
+    elif a.command=='export': result=bundles.export(run_path(a.run),a.directory,a.mode)
+    elif a.command=='verify-bundle': result=bundles.verify_bundle(a.directory,a.sha256)
+    elif a.command=='plan':
+        b,sources,extra=prepare_input(a.brief)
+        result=extra.get('edition.json') or {'brief':b,'sourceHashes':[x['sha256'] for x in sources],'mode':'codex','outputs':6}
+    elif a.command=='status': result=status()
     elif a.command=='verify':
         state=run_path(a.run)
         checksum=verify_package(state)
@@ -386,6 +426,9 @@ def main():
     else:
         if not doctor()['ok']: raise ValueError('Run npm run setup, then npm run doctor')
         if a.command=='run': state=initialize(a.brief)
+        elif a.command=='revise':
+            previous=run_path(a.run)
+            state=initialize(a.brief,{'run':a.run,'sha256':verify_package(previous)})
         else:
             state=run_path(a.run)
         result=advance(state,resume=a.command=='resume')

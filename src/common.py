@@ -222,11 +222,21 @@ def verify_package(state):
     state = Path(state)
     raw = read_bytes(confined(state, 'output/package.json'), MAX_JSON)
     m = json.loads(raw.decode('utf-8'))
-    if (not isinstance(m, dict) or m.get('schema') != 'kujo.publishing-house-factory.package/v1' or
+    if (not isinstance(m, dict) or m.get('schema') not in ('kujo.publishing-house-factory.package/v1','kujo.publishing-house-factory.package/v2') or
             m.get('externalEffect', False) is not False or
             m.get('status', 'AWAITING_HUMAN_REVIEW') != 'AWAITING_HUMAN_REVIEW' or
             not isinstance(m.get('files'), list) or not 1 <= len(m['files']) <= MAX_PACKAGE_FILES):
         raise ValueError('Invalid package manifest')
+    if m['schema'].endswith('/v2'):
+        index = read(confined(state,'output/index.json'))
+        edition = read(confined(state,'input/edition.json'))
+        if (m.get('review')!='unverified' or m.get('externalEffect') is not False or
+                m.get('status')!='AWAITING_HUMAN_REVIEW' or m.get('edition')!=edition['id'] or
+                index['edition']!=edition['id'] or m.get('parent')!=edition['parent']):
+            raise ValueError('Invalid edition review boundary')
+        for name, checksum in index['files'].items():
+            if Path(name).name!=name or digest(confined(state,'output/pieces/'+name))!=checksum:
+                raise ValueError('Piece changed')
     pending = {}
     for expected in m['files']:
         if not isinstance(expected, dict) or not isinstance(expected.get('path'), str):

@@ -143,6 +143,9 @@ def perform(request):
     state=Path(request['state_root']).resolve()
     phase=request['phase']
     brief,source_packet,sources=campaign_inputs(state)
+    if 'edition' in brief:
+        import desk
+        return desk.perform(state,phase,brief,sources)
     context={'brief':brief,'sources':source_packet}
     result={}
     if phase=='commissioning':

@@ -51,6 +51,12 @@ try:
     if request['item']['id']!='campaign':
         raise ValueError('Unexpected campaign item')
     started=time.monotonic()
+    if (state/'factory.json').exists() and json.loads(read_bytes(confined(state,'factory.json'),64000)).get('mode')=='authored':
+        brief,_,_=campaign_inputs(state)
+        import desk
+        desk.edition(state,brief)
+        PHASE_OUTPUTS.update({'primary-piece':['output/manuscript.md'],'editorial-review':[],
+                              'adaptation':['output/index.json'],'format-production':['output/package.json']})
     # Verify every completed phase and its retained output before resuming.
     for receipt in request['item'].get('receipts',[]):
         path=Path(receipt['artifact'])

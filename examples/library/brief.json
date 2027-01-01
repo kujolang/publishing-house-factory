@@ -1,0 +1,162 @@
+{
+  "schema": "kujo.publishing-house-factory.brief/v2",
+  "title": "Library night • fictional demonstration",
+  "locale": "en-GB",
+  "pack": "community",
+  "manuscript": "copy.md",
+  "sources": [
+    {
+      "id": "register",
+      "path": "roll-42.txt",
+      "origin": "urn:linden:register",
+      "credit": "Linden Library (fictional)",
+      "captured": "2026-12-30",
+      "edition": "original",
+      "rights": "owned",
+      "uses": [
+        "article",
+        "chapter",
+        "email",
+        "landing",
+        "post",
+        "script"
+      ],
+      "disclosure": "export"
+    }
+  ],
+  "claims": [
+    {
+      "id": "count",
+      "kind": "quotation",
+      "text": "42 people attended",
+      "qualification": "a pilot at one branch",
+      "evidence": [
+        {
+          "source": "register",
+          "quote": "42 people attended a pilot at one branch."
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "headline",
+      "channel": "article",
+      "piece": "article",
+      "kind": "heading",
+      "field": "title"
+    },
+    {
+      "id": "lead",
+      "channel": "article",
+      "piece": "article",
+      "kind": "fact",
+      "field": "body"
+    },
+    {
+      "id": "context",
+      "channel": "article",
+      "piece": "article",
+      "kind": "opinion",
+      "field": "body"
+    },
+    {
+      "id": "subject",
+      "channel": "email",
+      "piece": "letter",
+      "kind": "fact",
+      "field": "subject"
+    },
+    {
+      "id": "preview",
+      "channel": "email",
+      "piece": "letter",
+      "kind": "opinion",
+      "field": "preheader"
+    },
+    {
+      "id": "letter",
+      "channel": "email",
+      "piece": "letter",
+      "kind": "fact",
+      "field": "body"
+    },
+    {
+      "id": "invite",
+      "channel": "email",
+      "piece": "letter",
+      "kind": "instruction",
+      "field": "cta"
+    },
+    {
+      "id": "post",
+      "channel": "post",
+      "piece": "report",
+      "kind": "fact",
+      "field": "body"
+    },
+    {
+      "id": "short",
+      "channel": "post",
+      "piece": "invite",
+      "kind": "opinion",
+      "field": "body"
+    },
+    {
+      "id": "web",
+      "channel": "landing",
+      "piece": "visit",
+      "kind": "fact",
+      "field": "body"
+    },
+    {
+      "id": "photo",
+      "channel": "landing",
+      "piece": "visit",
+      "kind": "fact",
+      "field": "caption"
+    },
+    {
+      "id": "book",
+      "channel": "chapter",
+      "piece": "counting",
+      "kind": "heading",
+      "field": "title"
+    },
+    {
+      "id": "pilot",
+      "channel": "chapter",
+      "piece": "counting",
+      "kind": "fact",
+      "field": "body"
+    },
+    {
+      "id": "listen",
+      "channel": "chapter",
+      "piece": "listening",
+      "kind": "heading",
+      "field": "title"
+    },
+    {
+      "id": "question",
+      "channel": "chapter",
+      "piece": "listening",
+      "kind": "instruction",
+      "field": "body"
+    },
+    {
+      "id": "mic",
+      "channel": "script",
+      "piece": "radio",
+      "kind": "fact",
+      "field": "body"
+    },
+    {
+      "id": "close",
+      "channel": "script",
+      "piece": "radio",
+      "kind": "instruction",
+      "field": "body"
+    }
+  ]
+}

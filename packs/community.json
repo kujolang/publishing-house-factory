@@ -1,0 +1,39 @@
+{
+  "schema": "house.pack/v1",
+  "name": "The Linden Circular",
+  "audience": "Neighbours and volunteers",
+  "purpose": "Report what changed and invite readers to take part",
+  "voice": "Friendly, local, precise",
+  "spelling": "en-GB",
+  "terminology": [
+    "pilot",
+    "branch"
+  ],
+  "attribution": "Credit each source in notes",
+  "forbidden": [
+    "guaranteed success",
+    "every branch saw"
+  ],
+  "disclosures": [],
+  "sourcePolicy": "exact-local",
+  "roles": [
+    "commissioning-editor",
+    "standards-evidence-editor",
+    "features-writer",
+    "copy-chief",
+    "production-editor",
+    "franchise-adaptation-editor",
+    "newsletter-editor",
+    "social-community-editor",
+    "video-audio-producer"
+  ],
+  "example": "examples/library/brief.json",
+  "limits": {
+    "article": 30000,
+    "chapter": 60000,
+    "email": 5000,
+    "landing": 5000,
+    "post": 280,
+    "script": 6000
+  }
+}
