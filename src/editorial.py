@@ -4,9 +4,7 @@ import html
 import hashlib
 import json
 from pathlib import Path
-import subprocess
-import time
-from common import ROOT, read, read_bytes, write, digest, confined, identifier, tool, verify_package, package_files
+from common import read, read_bytes, write, digest, confined, identifier, tool, verify_package, package_files
 
 
 def obj(properties):
@@ -45,25 +43,8 @@ def validate_schema(value, schema):
 
 
 def propose(state, key, role, task, data, schema):
-    target = state/'proposals'/f'{key}.json'
-    request = {'role':role,'task':task,'data':data,'schema':schema}
-    request_path = state/'requests'/f'{key}.json'
-    if target.exists():
-        if read(request_path) != request:
-            raise ValueError('Cached proposal input changed; create a new run')
-        result = read(target)
-    else:
-        write(request_path,request)
-        started=time.monotonic()
-        p=subprocess.run(['node',str(ROOT/'scripts/propose.mjs')],input=json.dumps(request),text=True,capture_output=True,timeout=510)
-        if p.returncode:
-            raise ValueError('Provider proposal failed; check login, model access, or retry this phase')
-        result=json.loads(p.stdout)
-        result['durationSeconds']=round(time.monotonic()-started,3)
-        validate_schema(result['proposal'],schema)
-        write(target,result)
-    validate_schema(result['proposal'],schema)
-    return result['proposal']
+    from providers import dispatch
+    return dispatch(state,key,role,task,data,schema,validate_schema)
 
 
 def validate_claims(claims, sources):

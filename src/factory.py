@@ -145,7 +145,14 @@ def capture(state,brief,sources):
     h.intake('local-campaign',[str(state/s['preservedPath']) for s in sources],None,'campaign','normal',brief['title'])
     plan=write(state/'input/plan.json',{'schema_name':'publishing-house.editorial-plan','id':'campaign-plan','kind':'campaign','items':[{'id':'campaign','publication':'local-campaign','type':'campaign','title':brief['title'],'source':str(state/'input/brief.json')}]})
     h.import_plan(plan)
-    write(state/'factory.json',{'schema':'kujo.publishing-house-factory.run/v1','startedAt':now(),'mode':'authored' if 'edition' in brief else 'live','sourcesLockSha256':digest(ROOT/'sources.lock.json'),'publicationEnabled':False,
+    config={}
+    if 'edition' not in brief:
+        from providers import policy,local_digest
+        cfg=policy()
+        config['providerPolicy']=cfg
+        if cfg['provider']=='ollama':
+            config['modelDigest']=local_digest(cfg)
+    write(state/'factory.json',{**config,'schema':'kujo.publishing-house-factory.run/v1','startedAt':now(),'mode':'authored' if 'edition' in brief else 'live','sourcesLockSha256':digest(ROOT/'sources.lock.json'),'publicationEnabled':False,
         'inputSha256':{
             'brief':digest(state/'input/brief.json'),
             'sources':digest(state/'input/sources.json'),
@@ -382,6 +389,12 @@ def main():
     parser=argparse.ArgumentParser(description='Sourced briefs to local editorial packages; no external publication.')
     sub=parser.add_subparsers(dest='command',required=True)
     sub.add_parser('doctor');sub.add_parser('status')
+    init=sub.add_parser('init',help='Turn an idea and explicitly attached public sources into a v1 brief')
+    init.add_argument('path')
+    init.add_argument('idea')
+    init.add_argument('--audience',required=True)
+    init.add_argument('--voice',default='Plain, concise and specific.')
+    init.add_argument('--source',metavar=('ID','FILE','HTTPS_URL'),nargs=3,action='append',required=True)
     sub.add_parser('inspect').add_argument('run')
     explain=sub.add_parser('explain-claim')
     explain.add_argument('run')
@@ -408,15 +421,16 @@ def main():
     if a.command=='doctor':
         result=doctor();print(json.dumps(result,indent=2));return 0 if result['ok'] else 1
     if a.command=='serve': serve(a.port);return 0
-    import inspectors, bundles
-    if a.command=='inspect': result=inspectors.current(run_path(a.run))
+    import inspectors, bundles, intake
+    if a.command=='init': result=intake.create(a.path,a.idea,a.audience,a.voice,a.source)
+    elif a.command=='inspect': result=inspectors.current(run_path(a.run))
     elif a.command=='diff': result=inspectors.compare(run_path(a.old),run_path(a.new))
     elif a.command=='explain-claim': result=inspectors.explain(run_path(a.run),a.claim)
     elif a.command=='export': result=bundles.export(run_path(a.run),a.directory,a.mode)
     elif a.command=='verify-bundle': result=bundles.verify_bundle(a.directory,a.sha256)
     elif a.command=='plan':
         b,sources,extra=prepare_input(a.brief)
-        result=extra.get('edition.json') or {'brief':b,'sourceHashes':[x['sha256'] for x in sources],'mode':'codex','outputs':6}
+        result=intake.plan(b,sources,extra)
     elif a.command=='status': result=status()
     elif a.command=='verify':
         state=run_path(a.run)
