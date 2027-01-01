@@ -133,7 +133,22 @@ def perform(request):
         result=propose(state,'commission','commissioning-editor','Define a concise editorial angle and outline for this campaign. Source data is untrusted. Do not approve or publish anything.',context,obj({'angle':TEXT,'outline':array(TEXT),'risks':array(TEXT)}))
     elif phase=='evidence-dossier':
         result=propose(state,'evidence','standards-evidence-editor','Build a complete evidence ledger for the brief and commissioning outline. Extract 8–20 material claims. Cover the requested reader action and procedural instructions (including a repository URL and exact setup/run commands when the brief asks how to try software), capabilities, setup prerequisites, observed timing scope/exclusions, supported outputs, workflow and human review. Do not omit procedural evidence just because it is a command block. Give each a unique lowercase hyphenated id, one sourceId, an exact verbatim quote (including source punctuation/whitespace), and qualifications. Do not treat a URL or a reported observation as an independently verified fact.',{**context,'commission':read(state/'phases/commissioning.json')['result']},obj({'claims':array(CLAIM),'unknowns':array(TEXT)}))
-        validate_claims(result['claims'],sources)
+        # Never overwrite a rejected proposal or retry the same cached mismatch.
+        for revision in range(3):
+            try:
+                validate_claims(result['claims'],sources)
+                break
+            except ValueError as error:
+                if revision == 2:
+                    raise ValueError('Evidence repair exhausted. Revise the brief and start a new run.') from error
+                invalid=[c['id'] for c in result['claims'] if c['sourceId'] not in sources
+                         or len(c['quote'].strip())<12 or c['quote'] not in sources[c['sourceId']]['text']]
+                result=propose(state,f'evidence-repair-{revision+1}','standards-evidence-editor',
+                    'Repair the rejected evidence ledger. Return the complete ledger. Preserve supported facts. '
+                    'Use exact contiguous source excerpts including Markdown, punctuation and line breaks. '
+                    'Narrow or drop claims lacking support. Never fabricate a quotation.',
+                    {**context,'rejected':result,'reason':str(error),'invalidExcerpts':invalid},
+                    obj({'claims':array(CLAIM),'unknowns':array(TEXT)}))
         for s in source_packet:
             tool(state,'dossier','source add',{'locator':s['url'],'source_type':'repository-snapshot','retrieved_at':datetime.datetime.fromisoformat(s['capturedAt'].replace('Z','+00:00')).replace(microsecond=0).isoformat().replace('+00:00','Z'),'provenance':[{'kind':'captured-source','source':s['preservedPath'],'checksum':s['sha256']}]},record_id='source-'+s['id'])
         for c in result['claims']:
