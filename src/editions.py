@@ -20,6 +20,8 @@ ROLES = [
     "newsletter-editor",
     "social-community-editor",
     "video-audio-producer",
+    "case-study-editor",
+    "technical-editor-writer",
 ]
 
 
@@ -306,7 +308,7 @@ def prepare(path, parent=None):
     fields(
         b,
         "schema title locale pack manuscript sources claims blocks",
-        "client options assets caseStudy consent intent",
+        "client options assets caseStudy consent intent select",
     )
     require(b["schema"] == SCHEMA, "Unsupported edition")
     string(b["title"], 180)
@@ -319,7 +321,32 @@ def prepare(path, parent=None):
     )
     house = policy(b, root)
     pack = house["effective"]
-    channels = {x["channel"] for x in b["blocks"]}
+    indexed(b["blocks"], 400)
+    requested = b.get("select", list(dict.fromkeys(x["piece"] for x in b["blocks"])))
+    require(
+        isinstance(requested, list)
+        and 1 <= len(requested) <= 50
+        and len(set(requested)) == len(requested)
+        and set(requested) <= {x["piece"] for x in b["blocks"]},
+        "Unknown or repeated piece selection",
+    )
+    intent = b.get("intent", "commission")
+    require(
+        intent
+        in (
+            "commission",
+            "import",
+            "update",
+            "correction",
+            "rewrite",
+            "abridgment",
+            "adaptation",
+            "translation",
+            "issue",
+        ),
+        "Unsupported editorial intent",
+    )
+    channels = {x["channel"] for x in b["blocks"] if x["piece"] in requested}
     sources = {}
     for key, s in indexed(b["sources"], 10).items():
         fields(
@@ -346,6 +373,10 @@ def prepare(path, parent=None):
     require(
         len(json.dumps(blocks).encode()) <= 2000000, "Expanded manuscript too large"
     )
+    blocks = [x for key in requested for x in blocks if x["piece"] == key]
+    active = {x["id"] for x in blocks}
+    flags = [x for x in flags if x["block"] in active]
+    reuses = {k: [v for v in values if v in active] for k, values in reuses.items()}
     pieces = {}
     for block in blocks:
         piece = pieces.setdefault(
@@ -372,6 +403,9 @@ def prepare(path, parent=None):
             "id path block credit alt caption rights uses disclosure",
             "expires embargo decorative",
         )
+        require(a["block"] in {x["id"] for x in b["blocks"]}, "Unknown image location")
+        if a["block"] not in active:
+            continue
         block = next((x for x in blocks if x["id"] == a["block"]), None)
         require(
             block and not any(x["block"] == a["block"] for x in assets),
@@ -404,6 +438,12 @@ def prepare(path, parent=None):
         block["digest"] = identity({k: v for k, v in block.items() if k != "digest"})
     for key, piece in pieces.items():
         selected = [x for x in blocks if x["piece"] == key]
+        if piece["channel"] == "email":
+            for field in ("subject", "preheader"):
+                require(
+                    sum(x["field"] == field for x in selected) == 1,
+                    "Email requires exactly one " + field,
+                )
         if piece["channel"] == "chapter":
             require(
                 selected[0]["text"].startswith("# "),
@@ -434,7 +474,23 @@ def prepare(path, parent=None):
                     "Invalid link in " + block["id"],
                 )
     require(not {"edition", "contents"}.intersection(pieces), "Reserved piece name")
+    roles = {
+        "article": "case-study-editor"
+        if b.get("caseStudy")
+        else "technical-editor-writer"
+        if b["pack"] == "technical"
+        else "features-writer",
+        "chapter": "features-writer",
+        "post": "social-community-editor",
+        "script": "video-audio-producer",
+        "email": "newsletter-editor",
+        "landing": "franchise-adaptation-editor",
+    }
+    for piece in pieces.values():
+        piece["role"] = roles[piece["channel"]]
     program = {
+        "intent": intent,
+        "languageReview": "pending" if intent == "translation" else "unspecified",
         "assets": assets,
         "credits": {k: v["credit"] for k, v in sources.items()},
         "modified": max(v["captured"] for v in sources.values()) + "T00:00:00Z",
@@ -460,6 +516,14 @@ def prepare(path, parent=None):
         "review": "pending",
         "externalEffect": False,
     }
+    # A child has its own identity even when the editorial content is unchanged.
+    program["contentId"] = identity(
+        {
+            k: v
+            for k, v in program.items()
+            if k not in ("parent", "commissionSha256", "intent")
+        }
+    )
     program["id"] = identity(program)
     brief = {
         "schema": SCHEMA,

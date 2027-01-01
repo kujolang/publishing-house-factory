@@ -117,11 +117,26 @@ def overview(state, details=False):
         result["next"] = "npm run factory -- reconcile " + state.name
         return result
     result.update(current(state), hashStatus="verified")
+    if (state / "withdrawal.json").exists():
+        notice = read(confined(state, "withdrawal.json"))
+        require(
+            notice["packageSha256"] == result["packageSha256"],
+            "Withdrawal checksum changed",
+        )
+        result.update(
+            status="withdrawn",
+            next="Start a fresh edition with updated evidence",
+            withdrawnClaims=notice["claims"],
+        )
+        return result
     if result["edition"]:
         data = read(confined(state, "input/edition.json"))
         feedback = history(state, result["packageSha256"])
         covered = {p for r in feedback if r["verdict"] == "pass" for p in r["pieces"]}
+        disputed = {p for r in feedback if r["verdict"] != "pass" for p in r["pieces"]}
+        covered -= disputed
         result.update(
+            reused=read(confined(state, "output/index.json")).get("reused", []),
             pieces=list(data["pieces"]),
             claims=list(data["claims"]),
             uncovered=sorted(set(data["pieces"]) - covered),
@@ -144,4 +159,14 @@ def overview(state, details=False):
                         "Parent drift",
                     )
                     result["diff"] = compare(old, state)
+                    result["priorFindings"] = [
+                        {
+                            **f,
+                            "review": r["id"],
+                            "redline": result["diff"]["changed"].get(f["block"]),
+                            "disposition": "recheck",
+                        }
+                        for r in history(old, result["parent"]["sha256"])
+                        for f in r["findings"]
+                    ]
     return result

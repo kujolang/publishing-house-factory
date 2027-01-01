@@ -13,7 +13,7 @@ from common import (
     verify_package,
     write,
 )
-from editions import identity, require
+from editions import identity, require, sha
 from editorial import DIMENSIONS
 
 
@@ -123,9 +123,46 @@ def dossier(state, sources, claims):
             )
 
 
-def compile_pieces(state, data):
+def reuse_files(state, data):
+    """Reuse only self-contained pieces. Recompile whole-book checks and cue identities."""
+    if not data["parent"]:
+        return {}
+    from common import identifier
+
+    old = confined(state.parent, identifier(data["parent"]["run"]))
+    require(verify_package(old) == data["parent"]["sha256"], "Parent edition changed")
+    manifest = read(confined(old, "output/package.json"))
+    if not manifest.get("edition") or (old / "withdrawal.json").exists():
+        return {}
+    previous = read(confined(old, "input/edition.json"))
+    if any(
+        data.get(k) != previous.get(k)
+        for k in ("compiler", "title", "locale", "house", "credits", "languageReview")
+    ):
+        return {}
+    records = read(confined(old, "output/index.json"))["files"]
+    files = {}
+    for key, piece in data["pieces"].items():
+        if piece["channel"] == "script" or previous["pieces"].get(key) != piece:
+            continue
+        if [b for b in data["blocks"] if b["piece"] == key] != [
+            b for b in previous["blocks"] if b["piece"] == key
+        ]:
+            continue
+        for ext in (
+            ["md", "html", "txt"] if piece["channel"] == "email" else ["md", "html"]
+        ):
+            name = key + "." + ext
+            raw = read_bytes(confined(old, "output/pieces/" + name), 8000000)
+            require(sha(raw) == records[name], "Parent file changed")
+            files[name] = raw
+    return files
+
+
+def compile_pieces(state, data, reused=None):
     out = state / "output"
     inventory = {}
+    reused = reused or {}
     images = {img["block"]: img for img in data["assets"]}
     assets = {
         img["id"] + ".png": read_bytes(
@@ -135,7 +172,11 @@ def compile_pieces(state, data):
     }
     for name, value in {**assets, **books.book(data, assets)}.items():
         inventory[name] = digest(write(out / "pieces" / name, value))
+    for name, value in reused.items():
+        inventory[name] = digest(write(out / "pieces" / name, value))
     for key, piece in data["pieces"].items():
+        if key + ".md" in reused:
+            continue
         blocks = [x for x in data["blocks"] if x["piece"] == key]
         text = "\n\n".join(x["text"] for x in blocks) + "\n"
         files = {key + ".md": text}
@@ -154,6 +195,15 @@ def compile_pieces(state, data):
                     for i, b in enumerate(blocks, 1)
                 ],
                 "edition": data["id"],
+                "rights": [
+                    {
+                        "source": x["id"],
+                        "rights": x["rights"],
+                        "uses": x["uses"],
+                        "credit": x["credit"],
+                    }
+                    for x in read(confined(state, "input/commission.json"))["sources"]
+                ],
                 "externalEffect": False,
             }
         files[key + ".html"] = books.page(
@@ -227,12 +277,14 @@ def perform(state, phase, brief, sources):
             "requires": "Independent editorial review",
         }
     if phase == "adaptation":
+        reused = reuse_files(state, data)
         index = write(
             out / "index.json",
             {
                 "schema": "house.pieces/v1",
                 "edition": data["id"],
-                "files": compile_pieces(state, data),
+                "files": compile_pieces(state, data, reused),
+                "reused": sorted(reused),
                 "blocks": data["blocks"],
             },
         )

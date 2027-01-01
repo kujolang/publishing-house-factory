@@ -36,12 +36,8 @@ def policy():
         require(1 <= n <= maximum, "Invalid " + key)
         return n
 
-    roles = os.getenv(
-        "PUBLISHING_ROLES", ",".join(ROLES + ["technical-editor-writer"])
-    ).split(",")
-    require(
-        set(roles) <= set(ROLES + ["technical-editor-writer"]), "Unknown worker role"
-    )
+    roles = os.getenv("PUBLISHING_ROLES", ",".join(ROLES)).split(",")
+    require(set(roles) <= set(ROLES), "Unknown worker role")
     if not local and (
         "PUBLISHING_MAX_COST" in os.environ or "PUBLISHING_MAX_TOKENS" in os.environ
     ):

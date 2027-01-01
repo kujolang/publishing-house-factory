@@ -25,9 +25,11 @@
     "franchise-adaptation-editor",
     "newsletter-editor",
     "social-community-editor",
-    "video-audio-producer"
+    "video-audio-producer",
+    "case-study-editor",
+    "technical-editor-writer"
   ],
-  "example": "examples/library/brief.json",
+  "example": "docs/reading.json",
   "limits": {
     "article": 30000,
     "chapter": 60000,

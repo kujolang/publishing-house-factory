@@ -165,6 +165,20 @@ class EditionTests(unittest.TestCase):
         self.assertEqual(record(old, feedback), record(old, feedback))
         self.assertEqual(overview(old)["openFindings"], 1)
         self.assertEqual(overview(new)["openFindings"], 0)
+        self.assertIn("invite.md", overview(new)["reused"])
+        self.assertNotIn("article.md", overview(new)["reused"])
+        self.assertIn(
+            "24 people", overview(new, True)["priorFindings"][0]["redline"]["after"]
+        )
+        from reviews import withdraw
+
+        notice = withdraw(
+            old, original["packageSha256"], "Superseded count", "register"
+        )
+        self.assertEqual(set(notice["blocks"]), set(delta["changed"]))
+        self.assertEqual(overview(old)["status"], "withdrawn")
+        with self.assertRaisesRegex(ValueError, "withdrawn"):
+            export(old, self.root / "refused", "full")
         with patch("inspection_mcp.RUNS", self.root / "runs"):
             self.assertEqual(query("house_inspect", {"run": new.name}), overview(new))
             trace = query("house_trace", {"run": new.name, "claim": "count"})

@@ -95,7 +95,9 @@ def doctor():
                 tool(RUNTIME/'doctor',name,'doctor')
                 checks.append({'name':name+'-runtime','ok':True})
             except Exception as e: checks.append({'name':name+'-runtime','ok':False,'error':str(e)})
-    return {'ok':all(x['ok'] for x in checks),'checks':checks,'providerLoginConfigured':(RUNTIME/'provider/auth.json').is_file(),'publicationEnabled':False}
+    optional={'epubcheck':(RUNTIME/'epubcheck-5.4.0/epubcheck.jar').is_file() and bool(shutil.which('java')),
+              'ollamaBinary':bool(shutil.which('ollama')),'loginChecked':False}
+    return {'ok':all(x['ok'] for x in checks),'checks':checks,'optional':optional,'providerLoginConfigured':(RUNTIME/'provider/auth.json').is_file(),'publicationEnabled':False}
 
 
 def run_path(name):
@@ -227,7 +229,7 @@ def run_phases(state,h):
             return {'run':state.name,'status':'cancelled','phaseIndex':item['phase_index'],'externalEffect':False}
         receipt=h.tick(1,False)
         item=read(state/'items/campaign.json')
-        print(json.dumps({'run':state.name,'phaseIndex':item['phase_index'],'status':item['status']}),flush=True)
+        print(json.dumps({'run':state.name,'phaseIndex':item['phase_index'],'status':item['status']}),file=sys.stderr,flush=True)
         # The pinned operator derives tick IDs from a UTC second and the PID.
         # Its receipt timestamp is taken at or after that ID is generated.
         next_tick=datetime.datetime.fromisoformat(receipt['created_at'].replace('Z','+00:00')).timestamp()+1
@@ -431,6 +433,11 @@ def main():
     r.add_argument('run')
     r.add_argument('brief')
     sub.add_parser('run').add_argument('brief')
+    withdrawal=sub.add_parser('withdraw',help='Record a local withdrawal without deleting the sealed edition')
+    withdrawal.add_argument('run')
+    withdrawal.add_argument('sha256')
+    withdrawal.add_argument('reason')
+    withdrawal.add_argument('--source')
     sub.add_parser('cancel',help='Stop at the next safe boundary').add_argument('run')
     sub.add_parser('reconcile',help='Inspect missing receipts before a controlled replay').add_argument('run')
     sub.add_parser('resume').add_argument('run')
@@ -456,6 +463,10 @@ def main():
     elif a.command=='plan':
         b,sources,extra=prepare_input(a.brief)
         result=intake.plan(b,sources,extra)
+    elif a.command=='withdraw':
+        from reviews import withdraw
+        state=run_path(a.run)
+        with runner_lock(state):result=withdraw(state,a.sha256,a.reason,a.source)
     elif a.command=='cancel':
         state=run_path(a.run)
         item=read(confined(state,'items/campaign.json'))

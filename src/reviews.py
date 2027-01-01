@@ -7,6 +7,7 @@ from inspectors import current, load
 
 
 def record(state, feedback):
+    require(not (state / "withdrawal.json").exists(), "Edition withdrawn")
     data = load(state)
     checksum = current(state)["packageSha256"]
     fields(
@@ -118,3 +119,36 @@ def history(state, checksum):
         )
         result.append({"id": path.stem, **row})
     return result
+
+
+def withdraw(state, checksum, reason, source=None):
+    status = current(state)
+    require(
+        status["edition"] and status["packageSha256"] == checksum,
+        "Specify the verified authored edition checksum",
+    )
+    data = load(state)
+    if source:
+        require(source in data["sources"], "Unknown source")
+    affected = [
+        key
+        for key, c in data["claims"].items()
+        if source is None or any(s["source"] == source for s in c["evidence"])
+    ]
+    notice = {
+        "packageSha256": checksum,
+        "reason": string(reason),
+        "source": source,
+        "claims": affected,
+        "blocks": sorted({block for key in affected for block in data["reuses"][key]})
+        if source
+        else [b["id"] for b in data["blocks"]],
+        "status": "withdrawn",
+        "externalEffect": False,
+    }
+    path = confined(state, "withdrawal.json")
+    if path.exists():
+        require(read(path) == notice, "Existing withdrawal is immutable")
+    else:
+        write(path, notice)
+    return notice

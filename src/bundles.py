@@ -34,6 +34,7 @@ def export(state, target, mode):
             limitation="No sources, copy, or provider data. Diagnostic status only.",
         )
     else:
+        require(not (state / "withdrawal.json").exists(), "Edition withdrawn")
         checksum = verify_package(state)
         require(
             item["status"] == "approval_required"
@@ -48,9 +49,13 @@ def export(state, target, mode):
             tools=read(confined(state, "factory.json"))["sourcesLockSha256"],
         )
         if mode == "full":
+            from editions import check_rights
+
             sources = read(confined(state, "input/sources.json"))
             if manifest["schema"].endswith("/v2"):
                 sources.extend(read(confined(state, "input/edition.json"))["assets"])
+                for row in sources:
+                    check_rights(row, set())
             require(
                 all(s.get("disclosure") in ("export", "hosted") for s in sources),
                 "Full evidence export needs explicit disclosure rights",
