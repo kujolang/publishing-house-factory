@@ -133,6 +133,43 @@ class EditionTests(unittest.TestCase):
             self.assertIn("42 people", change["before"])
             self.assertIn("24 people attended a pilot at one branch", change["after"])
         self.assertFalse((new / "proposals").exists())
+        from reviews import record
+        from inspectors import overview
+        from inspection_mcp import query
+        from editorial import DIMENSIONS
+
+        feedback = dict(
+            packageSha256=original["packageSha256"],
+            writer="fixture-writer",
+            reviewer="fixture-reader",
+            scope="primary",
+            pieces=["article"],
+            dimensions=dict.fromkeys(DIMENSIONS, "UNVERIFIED"),
+            verdict="revise",
+            findings=[
+                dict(
+                    block="lead",
+                    severity="major",
+                    evidence="Fictional corrected register",
+                    correction="Update count",
+                    disposition="open",
+                )
+            ],
+        )
+        with self.assertRaisesRegex(ValueError, "Stale"):
+            record(new, feedback)
+        with self.assertRaisesRegex(ValueError, "Self-review"):
+            record(old, {**feedback, "writer": "fixture-reader"})
+        with self.assertRaisesRegex(ValueError, "cannot pass"):
+            record(old, {**feedback, "verdict": "pass"})
+        self.assertEqual(record(old, feedback), record(old, feedback))
+        self.assertEqual(overview(old)["openFindings"], 1)
+        self.assertEqual(overview(new)["openFindings"], 0)
+        with patch("inspection_mcp.RUNS", self.root / "runs"):
+            self.assertEqual(query("house_inspect", {"run": new.name}), overview(new))
+            trace = query("house_trace", {"run": new.name, "claim": "count"})
+            self.assertNotIn("quote", trace["sources"][0])
+            self.assertEqual(set(trace["uses"]), set(delta["changed"]))
         for mode in ("full", "redacted"):
             root = self.root / mode
             sha = export(new, root, mode)["sha256"]

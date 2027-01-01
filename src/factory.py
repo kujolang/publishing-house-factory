@@ -303,7 +303,7 @@ PREVIEWS={
         'editorial-review','adaptation','format-production')),
     *(f'proposals/{key}-v{version}.json' for key in ('review','package-review') for version in range(1,4)),
 }
-FLOOR_CSP="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+FLOOR_CSP="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
 ARTIFACT_CSP="default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; sandbox"
 
 
@@ -355,15 +355,25 @@ def serve(port):
                     csp=FLOOR_CSP
                 elif route=='/api/runs':
                     body=json.dumps(status(public=True)).encode('utf-8')
+                elif route=='/desk.js':
+                    body=read_bytes(ROOT/'web/desk.js',100000)
+                    mime='text/javascript; charset=utf-8'
+                elif route.startswith('/api/desk/'):
+                    import inspectors
+                    state=run_path(route[10:])
+                    try:
+                        body=json.dumps(inspectors.overview(state,True)).encode()
+                    except (ValueError,KeyError,TypeError,OSError):
+                        body=b'{"hashStatus":"unverified"}'
                 elif route.startswith('/artifact/'):
                     _,_,run,relative=route.split('/',3)
-                    if relative not in PREVIEWS:
+                    if relative not in PREVIEWS and not re.fullmatch(r'output/pieces/[a-z0-9-]{1,80}\.(?:md|txt|html|epub|json)',relative):
                         self.send_error(404)
                         return
                     p=confined(run_path(run),relative)
-                    body=read_bytes(p,8*1024*1024 if p.suffix=='.json' else 2000000)
+                    body=read_bytes(p,32*1024*1024 if p.suffix=='.epub' else 8*1024*1024 if p.suffix=='.json' else 2000000)
                     if p.suffix!='.json':
-                        mime='text/html; charset=utf-8' if relative=='output/landing.html' else 'text/plain; charset=utf-8'
+                        mime={'.html':'text/html; charset=utf-8','.epub':'application/epub+zip'}.get(p.suffix,'text/plain; charset=utf-8')
                 else:
                     self.send_error(404)
                     return
@@ -399,6 +409,9 @@ def main():
     init.add_argument('--audience',required=True)
     init.add_argument('--voice',default='Plain, concise and specific.')
     init.add_argument('--source',metavar=('ID','FILE','HTTPS_URL'),nargs=3,action='append',required=True)
+    review=sub.add_parser('feedback',help='Record attributable local editorial feedback against a verified package')
+    review.add_argument('run')
+    review.add_argument('file')
     sub.add_parser('inspect').add_argument('run')
     explain=sub.add_parser('explain-claim')
     explain.add_argument('run')
@@ -429,7 +442,13 @@ def main():
     if a.command=='serve': serve(a.port);return 0
     import inspectors, bundles, intake
     if a.command=='init': result=intake.create(a.path,a.idea,a.audience,a.voice,a.source)
-    elif a.command=='inspect': result=inspectors.current(run_path(a.run))
+    elif a.command=='feedback':
+        import reviews
+        state=run_path(a.run)
+        with runner_lock(state):
+            if not all(x['ok'] for x in dependency_checks()): raise ValueError('Verify pinned dependencies')
+            result=reviews.record(state,read(a.file,256000))
+    elif a.command=='inspect': result=inspectors.overview(run_path(a.run))
     elif a.command=='diff': result=inspectors.compare(run_path(a.old),run_path(a.new))
     elif a.command=='explain-claim': result=inspectors.explain(run_path(a.run),a.claim)
     elif a.command=='export': result=bundles.export(run_path(a.run),a.directory,a.mode)

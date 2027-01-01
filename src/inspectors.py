@@ -89,3 +89,59 @@ def compare(old, new):
         ),
         "freshReviewRequired": a["id"] != b["id"],
     }
+
+
+def overview(state, details=False):
+    from reviews import history
+
+    item = read(confined(state, "items/campaign.json"))
+    marker = read(confined(state, "factory.json"))
+    status = item["status"]
+    if (state / "cancel.json").exists() and status != "approval_required":
+        status = "cancelled"
+    result = {
+        "run": state.name,
+        "mode": marker.get("mode"),
+        "phase": item["phase_index"],
+        "attempts": item.get("attempts", {}),
+        "status": status,
+        "publicationEnabled": False,
+        "hashStatus": "pending",
+        "calls": 0,
+        "cost": 0 if marker.get("mode") == "authored" else None,
+    }
+    if (state / "provider-budget.json").exists():
+        result["calls"] = read(confined(state, "provider-budget.json"))["attempts"]
+        result["cost"] = marker["providerPolicy"]["cost"]
+    if status != "approval_required":
+        result["next"] = "npm run factory -- reconcile " + state.name
+        return result
+    result.update(current(state), hashStatus="verified")
+    if result["edition"]:
+        data = read(confined(state, "input/edition.json"))
+        feedback = history(state, result["packageSha256"])
+        covered = {p for r in feedback if r["verdict"] == "pass" for p in r["pieces"]}
+        result.update(
+            pieces=list(data["pieces"]),
+            claims=list(data["claims"]),
+            uncovered=sorted(set(data["pieces"]) - covered),
+            openFindings=sum(len(x["findings"]) for x in feedback),
+        )
+        if details:
+            result.update(document=data, feedback=feedback)
+            commission = read(confined(state, "input/commission.json"))
+            result["rights"] = [
+                {k: s[k] for k in ("id", "rights", "disclosure")}
+                for s in commission["sources"] + commission.get("assets", [])
+            ]
+            if result["parent"]:
+                from common import identifier
+
+                old = confined(state.parent, identifier(result["parent"]["run"]))
+                if old.exists():
+                    require(
+                        current(old)["packageSha256"] == result["parent"]["sha256"],
+                        "Parent drift",
+                    )
+                    result["diff"] = compare(old, state)
+    return result
