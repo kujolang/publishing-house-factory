@@ -152,7 +152,36 @@ def tool(state, name, command, payload=None, record_id=None, artifact=None, acto
             if check.returncode:
                 raise ValueError('Prior tool record failed validation')
             return prior['response']
-        input_path = write(state / 'tool-inputs' / name / f'{record_id}.json', payload)
+        # A durable intent distinguishes a lost receipt from an unrelated occupied ID.
+        intent = confined(state, f'tool-intents/{name}/{record_id}.json')
+        canonical = confined(state, f'{name}/records/{record_id}.json')
+        phase = read(confined(state, 'items/campaign.json'))['phase_index']
+        expected = {'phase':phase,'input_sha256':signature,'name':name,'record':record_id}
+        input_path = confined(state, f'tool-inputs/{name}/{record_id}.json')
+        if intent.exists() and read(intent) != expected:
+            raise ValueError('Conflicting tool intent. Preserve this run and inspect the record.')
+        if canonical.exists():
+            if not intent.exists() or read(input_path) != payload:
+                raise ValueError('Cannot reconcile an unbound canonical record')
+            record = read(canonical)
+            actual = record.get('artifact')
+            expected_artifact = None
+            if artifact:
+                expected_artifact = {'path':str(artifact),'sha256':digest(artifact),'bytes':artifact.stat().st_size}
+            if (record.get('id') != record_id or record.get('actor') != actor or
+                    record.get('command') != command or record.get('payload') != payload or
+                    actual != expected_artifact):
+                raise ValueError('Ambiguous canonical record. Reconciliation refused.')
+            check = subprocess.run(args[:3]+['--','verify' if name=='dossier' else 'validate',
+                '--state',str(state/name),'--id',record_id,'--json'], capture_output=True,
+                text=True, timeout=60, cwd=DEPS/name)
+            if check.returncode or not json.loads(check.stdout).get('ok') or read(canonical)!=record:
+                raise ValueError('Canonical reconciliation check failed')
+            response = {'ok':True,'data':{'record':record},'reconciled':True}
+            write(cache, {'input_sha256':signature,'response':response})
+            return response
+        write(input_path, payload)
+        write(intent, expected)
         args += ['--input',str(input_path),'--id',record_id,'--actor',actor]
         if artifact:
             args += ['--path',str(artifact)]

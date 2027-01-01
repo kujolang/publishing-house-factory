@@ -77,7 +77,45 @@ class EditionTests(unittest.TestCase):
     def test_real_correction_and_portable_copy(self):
         with patch("factory.RUNS", self.root / "runs"):
             old = initialize(self.path)
-            original = advance(old)
+            from common import tool
+            from factory import runner_lock
+
+            with runner_lock(old):
+                with self.assertRaisesRegex(ValueError, "runner is active"):
+                    advance(old)
+            write(old / "cancel.json", {"requested": True})
+            self.assertEqual(advance(old)["status"], "cancelled")
+            real_write = write
+
+            def interrupted(path, value):
+                if str(path).endswith("tool-receipts/dossier/source-lost.json"):
+                    raise OSError("simulated interruption after canonical commit")
+                return real_write(path, value)
+
+            payload = {
+                "locator": "urn:local:lost",
+                "source_type": "local-document",
+                "retrieved_at": "2026-12-30T00:00:00Z",
+                "provenance": [{"kind": "test", "source": "register"}],
+            }
+
+            def replay():
+                return tool(
+                    old, "dossier", "source add", payload, record_id="source-lost"
+                )
+
+            with patch("common.write", side_effect=interrupted):
+                with self.assertRaisesRegex(OSError, "simulated interruption"):
+                    replay()
+            record = old / "dossier/records/source-lost.json"
+            before = record.read_bytes()
+            payload["locator"] = "urn:local:different"
+            with self.assertRaisesRegex(ValueError, "Conflicting"):
+                replay()
+            payload["locator"] = "urn:local:lost"
+            self.assertTrue(replay()["reconciled"])
+            self.assertEqual(record.read_bytes(), before)
+            original = advance(old, resume=True)
             self.assertEqual(original["status"], "approval_required")
             new = initialize(
                 self.path.with_name("corrected.json"),

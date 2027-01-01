@@ -206,6 +206,8 @@ def advance(state, *, resume=False):
         if not all(check['ok'] for check in dependency_checks()):
             raise ValueError('Run npm run setup to restore the pinned dependencies')
         h=load_operator().House(state,DEPS)
+        if resume and (state/'cancel.json').exists():
+            os.replace(confined(state,'cancel.json'),confined(state,'cancellation-'+uuid.uuid4().hex+'.json'))
         if resume and item['status']=='blocked':
             h.resume('campaign')
         with adapter_environment(state):
@@ -221,6 +223,8 @@ def run_phases(state,h):
             break
         if item['phase_index']>=7 and item.get('approval_reference'):
             raise ValueError('External publication is disabled for this campaign')
+        if (state/'cancel.json').exists():
+            return {'run':state.name,'status':'cancelled','phaseIndex':item['phase_index'],'externalEffect':False}
         receipt=h.tick(1,False)
         item=read(state/'items/campaign.json')
         print(json.dumps({'run':state.name,'phaseIndex':item['phase_index'],'status':item['status']}),flush=True)
@@ -414,6 +418,8 @@ def main():
     r.add_argument('run')
     r.add_argument('brief')
     sub.add_parser('run').add_argument('brief')
+    sub.add_parser('cancel',help='Stop at the next safe boundary').add_argument('run')
+    sub.add_parser('reconcile',help='Inspect missing receipts before a controlled replay').add_argument('run')
     sub.add_parser('resume').add_argument('run')
     sub.add_parser('verify').add_argument('run')
     s=sub.add_parser('serve');s.add_argument('--port',type=int,default=4382)
@@ -431,6 +437,24 @@ def main():
     elif a.command=='plan':
         b,sources,extra=prepare_input(a.brief)
         result=intake.plan(b,sources,extra)
+    elif a.command=='cancel':
+        state=run_path(a.run)
+        item=read(confined(state,'items/campaign.json'))
+        if item['status'] in ('approval_required','completed'):
+            raise ValueError('No active work')
+        write(confined(state,'cancel.json'),{'requested':now()})
+        result={'run':a.run,'status':'cancellation_requested'}
+    elif a.command=='reconcile':
+        state=run_path(a.run)
+        with runner_lock(state):
+            missing=[]
+            for name in ('dossier','bluepencil','galleypack','versionseal'):
+                for path in confined(state,name+'/records').glob('*.json'):
+                    key=identifier(path.stem)
+                    if not confined(state,f'tool-receipts/{name}/{key}.json').exists():
+                        missing.append({'tool':name,'record':key,'intent':confined(state,f'tool-intents/{name}/{key}.json').exists()})
+            result={'run':a.run,'missing':missing,'lease':(state/'locks/operator').exists(),
+                    'next':'Inspect lease ownership. Resume rechecks matching intents against canonical bytes.'}
     elif a.command=='status': result=status()
     elif a.command=='verify':
         state=run_path(a.run)
@@ -447,7 +471,7 @@ def main():
             state=run_path(a.run)
         result=advance(state,resume=a.command=='resume')
     print(json.dumps(result,indent=2))
-    return 1 if isinstance(result,dict) and result.get('status') in ['blocked','retry_pending'] else 0
+    return 1 if isinstance(result,dict) and result.get('status') in ['blocked','retry_pending','cancelled'] else 0
 
 
 if __name__=='__main__':
