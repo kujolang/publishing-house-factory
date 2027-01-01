@@ -1,5 +1,7 @@
 # Verification
 
+For the current upgrade see [qualification](QUALIFICATION.md). The historical measurements below cover the initial example.
+
 Run `npm run verify` after setup. Unit tests cover source containment, symlinks, missing sources, provenance URL schemes, exact excerpt matching, unknown claim references, extra proposal fields, HTML escaping and package drift.
 
 Real-tool integration tests use explicitly synthetic model proposals with the installed Kujo tools. They exercise StoryDesk intake, Dossier evidence, GalleyPack versions and drift checks, BluePencil reviews, VersionSeal requests, the canonical approval pause, wrong-checksum rejection, local leases, missing-adapter blocking and disabled publication phases. These tests do not claim live writing quality.

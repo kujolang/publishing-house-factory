@@ -1,5 +1,7 @@
 # Architecture and reuse
 
+The v2 path calls src/editions.py for input, src/desk.py under the same seven phase adapter and src/books.py for compilation. Inspectors read the current manifest and separate feedback. No additional controller runs. See [edition contracts](EDITIONS.md). The remaining description covers the v1 path.
+
 The standalone repository installs pinned components into `.runtime/deps/`. `sources.lock.json` identifies every upstream commit; `package-lock.json` pins the Node closure. No personal sibling checkout is needed.
 
 ```mermaid
@@ -28,4 +30,4 @@ Each run has preserved input, request/proposal pairs, tool inputs and receipts, 
 
 The viewer projects campaign status and serves the sources, review decisions and drafts used by the review floor. It does not invent agents, progress, approvals or completion. Local output links work while the server is running; no remote hosting is implied.
 
-This release deliberately supports one campaign contract. Add a new format by extending the explicit schema, trusted compiler and tests. Add a live destination only through a reviewed PressWire adapter with VersionSeal authority and destination verification. Do not enable the operator's generic approval command as a shortcut around that work.
+The original adapter retains the v1 campaign contract. Add a new format by extending the explicit schema, trusted compiler and tests. Add a live destination only through a reviewed PressWire adapter with VersionSeal authority and destination verification. Do not enable the operator's generic approval command as a shortcut around that work.

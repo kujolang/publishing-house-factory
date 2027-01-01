@@ -1,0 +1,29 @@
+{
+  "packageSha256": "REPLACE_WITH_VERIFIED_PACKAGE_SHA256",
+  "reviewer": "sample-reader",
+  "writer": "sample-author",
+  "scope": "primary",
+  "pieces": [
+    "article"
+  ],
+  "dimensions": {
+    "consequence": "UNVERIFIED",
+    "distinctiveness": "UNVERIFIED",
+    "insight": "UNVERIFIED",
+    "defensibility": "UNVERIFIED",
+    "craft": "UNVERIFIED",
+    "brand_integrity": "UNVERIFIED",
+    "format_fidelity": "UNVERIFIED",
+    "strategic_purpose": "UNVERIFIED"
+  },
+  "verdict": "revise",
+  "findings": [
+    {
+      "block": "lead",
+      "severity": "major",
+      "evidence": "The corrected register says 24 people attended a pilot at one branch.",
+      "correction": "Correct the attendance and check every reuse.",
+      "disposition": "open"
+    }
+  ]
+}

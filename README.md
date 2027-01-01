@@ -5,7 +5,13 @@
 [![built with Kujo](https://img.shields.io/badge/built%20with-Kujo-white.svg)](https://github.com/kujolang/kujo)
 [![Verification](https://img.shields.io/github/actions/workflow/status/kujolang/publishing-house-factory/verify.yml?branch=main&label=verification&color=black)](https://github.com/kujolang/publishing-house-factory/actions/workflows/verify.yml)
 
-Give your editorial team a sourced brief. Get an article, newsletter, social posts and a landing page you can inspect before publishing.
+Turn a sourced brief into a campaign or bring your own manuscript. Trace a claim from its source to the email subject, social post and book chapter that use it. Correct it once and compare both editions.
+
+**Development preview** · [Start without an account](docs/EDITIONS.md) · [Qualification and limits](docs/QUALIFICATION.md) · [Acceptance ledger](docs/acceptance.json)
+
+![Corrected library edition and source evidence](docs/qualification/desk-1440.png)
+
+The following video demonstrates the original hosted campaign.
 
 https://github.com/user-attachments/assets/6da6d38e-cc39-4e97-8e90-a47fa8fc7e96
 
@@ -13,7 +19,7 @@ https://github.com/user-attachments/assets/6da6d38e-cc39-4e97-8e90-a47fa8fc7e96
 
 Publishing House Factory runs the existing Kujo Publishing House Operator with a live editorial adapter. It preserves sources, maps claims to exact excerpts, separates writing from review, and binds the resulting campaign to exact file hashes. The local Factory Floor shows connected agent stations, six campaign previews and a review desk where you can trace corrections from one version to the next. Open a station to inspect its handoff, or open an output to read the draft.
 
-**Standalone local release.** This repository packages one editorial workflow. [Software Factory](https://github.com/kujolang/software-factory) and [VideoOps Factory](https://github.com/kujolang/videoops-factory) remain separate. These factories share Kujo tools and design patterns; they are not three copies of one domain controller.
+**Local workflow.** Both paths use one Publishing House Operator. [Software Factory](https://github.com/kujolang/software-factory) and [VideoOps Factory](https://github.com/kujolang/videoops-factory) remain separate. These factories share Kujo tools and design patterns; they are not three copies of one domain controller.
 
 ![Publishing House Factory showing a completed local campaign](docs/factory-floor.png)
 
@@ -21,22 +27,23 @@ Publishing House Factory runs the existing Kujo Publishing House Operator with a
 
 ## Start here
 
-Use macOS or Linux (including a compatible WSL environment), Git, Python **3.10+**, Node **26.12.1 or later 26.x**, and a Codex account. Setup downloads pinned source revisions and the npm-packaged Kujo runtime. You do not need sibling repositories, a Rust build, Docker, FFmpeg or a database. Minimal Linux installations may need `libatomic1` for Node.
+Use macOS or Linux (including a compatible WSL environment), Git, Python **3.10+**, Node **26.12.1 or later 26.x**, and an optional Codex account for hosted proposals. Setup downloads pinned source revisions and the npm-packaged Kujo runtime. You do not need sibling repositories, a Rust build, Docker, FFmpeg or a database. Minimal Linux installations may need `libatomic1` for Node.
 
 ```sh
 git clone https://github.com/kujolang/publishing-house-factory.git
 cd publishing-house-factory
 npm ci
 npm run setup
-npm run login
 npm run doctor
 npm run verify
+python3 src/factory.py run examples/library/brief.json
 npm start
 ```
 
-Open `http://127.0.0.1:4382`. In another terminal:
+Open `http://127.0.0.1:4382`. To run the optional hosted campaign, use another terminal.
 
 ```sh
+npm run login
 npm run factory -- run examples/videoops-launch.json
 ```
 
@@ -44,7 +51,7 @@ Already signed in to Codex? Use `npm run login -- --reuse-existing` instead. It 
 
 The included brief uses preserved VideoOps README and onboarding evidence. Its output explains the software, setup observations and review limits. It does not promise a universal installation time.
 
-## What the factory does
+## How the hosted campaign works
 
 | Stage | Work and evidence |
 | --- | --- |
@@ -75,7 +82,7 @@ The canonical operator owns phase checkpoints, local leases and bounded retries.
 
 > Read [the agent setup guide](docs/AGENT-SETUP.md). Install this factory, turn my idea and supplied source files into a valid brief, run the campaign, and show me the package and review findings. Do not publish it.
 
-Change the audience, voice, objective, constraints and sources without rewriting the controller. The first contract produces an article, newsletter, three social posts and a local landing page. New formats or delivery destinations require an explicit extension and tests.
+Choose the [authored edition workflow](docs/EDITIONS.md) for new formats and disconnected use. Change the audience, voice, objective, constraints and sources without rewriting the controller. The first contract produces an article, newsletter, three social posts and a local landing page. New formats or delivery destinations require an explicit extension and tests.
 
 - [Architecture and component reuse](docs/ARCHITECTURE.md)
 - [Brief contract and agent setup](docs/AGENT-SETUP.md)

@@ -1,5 +1,7 @@
 # Set up a publishing factory for a user
 
+Use the [authored workflow](EDITIONS.md) for offline work. Preserve unpublished material locally. Run plan before starting a provider. The instructions below describe the original hosted campaign.
+
 Read the README and security model. Install prerequisites, run `npm ci`, `npm run setup`, `npm run login` and `npm run doctor`. Run `npm run verify` before the first campaign. Setup fetches exact public Git revisions from `sources.lock.json`; it refuses to reset dirty dependency checkouts. It records installation time in `.runtime/setup-receipt.json`. This is dependency setup time, not a clean-machine onboarding benchmark.
 
 Do not ask the user to rewrite the controller. Turn their idea into a JSON brief using this contract:

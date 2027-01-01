@@ -1,5 +1,7 @@
 # Review and recovery
 
+Authored packages pause with two unverified BluePencil entries. Inspect [feedback, recovery and withdrawal](EDITIONS.md). The model judgments below apply to provider-generated v1 campaigns only.
+
 A successful local campaign ends at the canonical operator's `approval_required` state. The package says `AWAITING_HUMAN_REVIEW`. These are the same boundary: model checks passed, but a human has not approved publication.
 
 Review the article, every adaptation, the source packet, claim mapping and BluePencil findings. Check meaning, factual support, attribution, rights, voice and suitability for the intended audience. Exact excerpts and file hashes cannot make those judgments for you.
@@ -19,6 +21,6 @@ The shipped CLI has no approval or publication command. The adapter also rejects
 | Review still blocks | Inspect the findings, improve the source packet or brief, and start a new run. |
 | Adaptation review requests changes | The adapter allows two revisions and retains each version and review. If changes remain, improve the brief and start a new run. |
 | Source or output hash changes | Preserve the evidence and start a new run. Do not rewrite an old checksum. |
-| Canonical tool committed just before a crash | A repeated immutable ID may block if its factory receipt was not written. Inspect the tool's real record; preserve the run rather than forcing an overwrite. |
+| Canonical tool committed just before a crash | Run reconcile. Resume can reconstruct a missing receipt only when intent, phase, actor, payload and artifact agree with the canonical record. Preserve ambiguous work. |
 
 Local leases protect cooperating processes on one filesystem. This is not distributed scheduling or authenticated multi-user approval. The included tests distinguish synthetic model proposals from live account-backed calls.

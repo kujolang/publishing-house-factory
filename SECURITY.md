@@ -13,3 +13,11 @@ Authentication lives in `.runtime/provider/`, with a private directory and restr
 The adapter rejects publication and post-publication phases, even if an operator approval reference is inserted. VersionSeal records a request only. There is no CMS, newsletter, social or Git delivery adapter. PressWire is installed for canonical operator compatibility but is not invoked for effects. A future delivery route must verify the full package, exact human authority and actual destination; never treat the operator's routing reference as authority on its own.
 
 Report vulnerabilities privately through the repository owner's GitHub contact. Do not put credentials or unpublished source text in a public issue.
+
+## Authored editions and disclosure
+
+The [authored route](docs/EDITIONS.md) performs local compilation. Source origin is an inert description or identifier. Authored image inputs must be bounded PNG files. Only use images you trust and have permission to reproduce. The reader renders escaped text with a small set of trusted formatting rules. Never treat exported Markdown or an imported book as executable input.
+
+A trusted local operator can request separate specialist advice using an installed loopback model. A local endpoint needs an independently trusted, offline-configured server. The endpoint receives the selected text, style, claims and context. No hosted fallback exists. Preserve the old factory home on sign-in failure. Use a clean installation and the documented login flow to check an account separately.
+
+Local feedback records an asserted identity. No authentication, multi-user isolation or publication permission is implied. MCP omits original copy and quotations. Local browser inspection can reveal copy and excerpts. Full bundles include original inputs and may expose unselected passages. Confirm disclosure rights before sharing any copy. Never rely on checksums carried inside a bundle without an independently supplied inventory digest.
