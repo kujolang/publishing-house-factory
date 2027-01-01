@@ -1,6 +1,10 @@
 # Editorial upgrade qualification
 
-Development ledger only. Run `python3 scripts/acceptance.py` for inventory integrity and add `--strict` for release qualification. Review each evidence artifact for substantive coverage. The checker verifies structure, hashes and revision scope, and cannot judge prose.
+**Release recommendation — hold for independent human review.** Seventeen of eighteen criteria passed. Criterion 12 still needs an independent reader’s judgment on the [cross-format exercise](qualification/reader-review.md). The model flagged the planted error and also challenged three faithful passages. The review mechanisms, separate provider sessions and refusal of stale feedback passed. No person has confirmed meaning across all five formats or the Spanish translation. Nothing was approved for publication.
+
+The ledger records the tested code revision d7e068d. Earlier live runs, upstream fixtures and before-and-after comparisons have their own IDs below. To reproduce technical checks, use npm run verify. For the release gate use npm run qualify. A nonzero result while human review is outstanding is intentional.
+
+Run `python3 scripts/acceptance.py` for inventory integrity and add `--strict` for release qualification. Review each evidence artifact for substantive coverage. The checker verifies structure, hashes and revision scope, and cannot judge prose.
 
 ## Frozen baseline
 
