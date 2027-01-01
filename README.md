@@ -1,13 +1,13 @@
 # Kujo Publishing House Factory
 
-[![Version](https://img.shields.io/badge/version-0.1.1-black)](package.json)
+[![Version](https://img.shields.io/badge/version-0.2.0-black)](package.json)
 [![License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 [![built with Kujo](https://img.shields.io/badge/built%20with-Kujo-white.svg)](https://github.com/kujolang/kujo)
 [![Verification](https://img.shields.io/github/actions/workflow/status/kujolang/publishing-house-factory/verify.yml?branch=main&label=verification&color=black)](https://github.com/kujolang/publishing-house-factory/actions/workflows/verify.yml)
 
 Turn a sourced brief into a campaign or bring your own manuscript. Trace a claim from its source to the email subject, social post and book chapter that use it. Correct it once and compare both editions.
 
-**Development preview** · [Start without an account](docs/EDITIONS.md) · [Qualification and limits](docs/QUALIFICATION.md) · [Acceptance ledger](docs/acceptance.json)
+**Local editorial preview** · [Start without an account](docs/EDITIONS.md) · [Qualification and limits](docs/QUALIFICATION.md) · [Acceptance ledger](docs/acceptance.json)
 
 ![Corrected library edition and source evidence](docs/qualification/desk-1440.png)
 
