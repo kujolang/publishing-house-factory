@@ -2,11 +2,36 @@
 
 from html import escape
 from io import BytesIO
+from urllib.parse import urlsplit
 import re
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED, ZIP_STORED
 from editions import require
 
 STYLE = """body{max-width:42em;margin:5% auto;padding:0 5%;line-height:1.55;color:#193830;background:#fffdf8;font-family:Georgia,serif;overflow-wrap:anywhere}h1,h2,h3{line-height:1.2}pre{white-space:pre-wrap}img{display:block;width:100%;max-width:100%;height:auto}figure{margin:2em 0}a{color:#005949}small,figcaption{font-family:sans-serif}"""
+
+
+def booking_link(block):
+    """Render the authored label and trailing HTTPS destination without rewriting copy."""
+    cta = block.get("field") == "cta"
+    post = block.get("channel") == "post" and block.get("field") == "body"
+    if not (cta or post):
+        return None
+    label, separator, url = block["text"].rpartition(" — ")
+    if not separator or not label.strip() or any(
+        c.isspace() or ord(c) < 32 or c in '<>"\\' for c in url
+    ):
+        return None
+    try:
+        parts = urlsplit(url)
+        if (parts.scheme != "https" or not parts.hostname or parts.username is not None
+                or parts.port == 0):
+            return None
+    except ValueError:
+        return None
+    # Post bodies contain the entire message. Keep the prose outside the link.
+    prefix = escape(label + separator) if post else ""
+    text = escape(url if post else block["text"])
+    return prefix + f'<a href="{escape(url)}">{text}</a>'
 
 
 def markup(block):
@@ -25,6 +50,9 @@ def markup(block):
             + escape("\n".join(lines[1:-1]))
             + "</code></pre>"
         )
+    link = booking_link(block)
+    if link is not None:
+        return "<p" + anchor + ">" + link + "</p>"
     text = escape(raw)
     text = re.sub(
         r"\[([^\]\n]+)\]\((https://[^\s()]+|#[a-z0-9-]+)\)",
