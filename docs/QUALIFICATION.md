@@ -1,8 +1,8 @@
 # Editorial upgrade qualification
 
-**Release recommendation — hold for independent human review.** Seventeen of eighteen criteria passed. Criterion 12 still needs an independent reader’s judgment on the [cross-format exercise](qualification/reader-review.md). The model flagged the planted error and also challenged three faithful passages. The review mechanisms, separate provider sessions and refusal of stale feedback passed. No person has confirmed meaning across all five formats or the Spanish translation. Nothing was approved for publication.
+**Release recommendation — hold for independent human review.** Seventeen of eighteen criteria passed. Criterion 12 still needs an independent reader’s judgment on the [cross-format exercise](qualification/reader-check.md). The model flagged the planted error and also challenged three faithful passages. The review mechanisms, separate provider sessions and refusal of stale feedback passed. No person has confirmed meaning across all five formats or the Spanish translation. Nothing was approved for publication.
 
-The ledger records the tested code revision d7e068d. Earlier live runs, upstream fixtures and before-and-after comparisons have their own IDs below. To reproduce technical checks, use npm run verify. For the release gate use npm run qualify. A nonzero result while human review is outstanding is intentional.
+The ledger records the tested code revision e29cb09. Three regression tests cover review scope. The Spanish article shows both language and primary review outstanding. The corrected radio script requires adaptation review. Desktop and mobile checks passed at 1440 and 390 pixels. Earlier live runs, upstream fixtures and before-and-after comparisons have their own IDs below. To reproduce technical checks, use npm run verify. For the release gate use npm run qualify. A nonzero result while human review is outstanding is intentional.
 
 Run `python3 scripts/acceptance.py` for inventory integrity and add `--strict` for release qualification. Review each evidence artifact for substantive coverage. The checker verifies structure, hashes and revision scope, and cannot judge prose.
 
@@ -70,7 +70,7 @@ The verifier compares both inventories before hashing retained bytes once. Media
 
 ## Evidence index
 
-[44 named tests, run IDs, file hashes, upstream proof and reader measurements](qualification/checks.json) · [Ubuntu verification and rollback](https://github.com/kujolang/publishing-house-factory/actions/runs/53096371668) · [Acceptance inventory](acceptance.json)
+[47 named tests, run IDs, file hashes, upstream proof and reader measurements](qualification/checks.json) · [Earlier Ubuntu verification and rollback](https://github.com/kujolang/publishing-house-factory/actions/runs/53096371668) · [Acceptance inventory](acceptance.json)
 
 For the fictional commissioned edition compare the [article](qualification/article.md), [email](qualification/letter.txt), [short post](qualification/report.md), [landing copy](qualification/visit.html), [radio cues](qualification/radio.json), [chapter](qualification/counting.md) and [EPUB](qualification/edition.epub). The [Spanish version](qualification/spanish.md) remains a draft. Inspect the [illustrated guide](qualification/illustrated.epub) at [100%](qualification/reader-100.png) and [160%](qualification/reader-160.png). All are local review candidates.
 

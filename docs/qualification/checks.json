@@ -1,5 +1,5 @@
 {
-  "revision": "d7e068deaff88afcfed7360da4994846a5b6fd48",
+  "revision": "e29cb09e2c692f420cbcc66ca4ce474293b3f1f0",
   "tests": [
     "test_incomplete_inventory",
     "test_unsupported_pass",
@@ -44,7 +44,10 @@
     "test_idea",
     "test_malformed_and_cancelled",
     "test_missing_budget_never_authorizes_replay",
-    "test_unknown_price_or_remote"
+    "test_unknown_price_or_remote",
+    "test_disagreement_keeps_scope_open",
+    "test_primary_cannot_clear_an_adaptation",
+    "test_translation_requires_both_reviews"
   ],
   "network": "first two campaigns ran under sandbox-exec deny network*",
   "examples": [
@@ -111,6 +114,32 @@
         "radio.md": "ca6d8c31db8340c859ce9d2d384551f59fd603a2e3b89e4aff385a9cceb5a924",
         "radio.json": "53b405b98d7e8d1b3f4cabde8b3b57e32d975523e85164b08181046e5c87176e",
         "radio.html": "5933304d1f7ff3163a61a52ecda298881b0e06e52febfc36f3178eb49742817f"
+      },
+      "missingReviews": {
+        "article": [
+          "primary"
+        ],
+        "letter": [
+          "adaptations"
+        ],
+        "report": [
+          "adaptations"
+        ],
+        "invite": [
+          "adaptations"
+        ],
+        "visit": [
+          "adaptations"
+        ],
+        "counting": [
+          "primary"
+        ],
+        "listening": [
+          "primary"
+        ],
+        "radio": [
+          "adaptations"
+        ]
       }
     },
     {
@@ -184,6 +213,32 @@
         "radio.md": "b81b0445758a04b84abf12e328de66b1c09cdb6219bb613e953ad370d11a0cd3",
         "radio.json": "db8d6e37dafab37a1b509d40388dbd19df32bbb05f93b4c036a22e1dc00e3114",
         "radio.html": "e46d18681a9379f3193df5d2bdaaa48ce6e8155b3f7a14aa895da5e1fc977c6e"
+      },
+      "missingReviews": {
+        "article": [
+          "primary"
+        ],
+        "letter": [
+          "adaptations"
+        ],
+        "report": [
+          "adaptations"
+        ],
+        "invite": [
+          "adaptations"
+        ],
+        "visit": [
+          "adaptations"
+        ],
+        "counting": [
+          "primary"
+        ],
+        "listening": [
+          "primary"
+        ],
+        "radio": [
+          "adaptations"
+        ]
       }
     },
     {
@@ -224,6 +279,14 @@
         "read.html": "143046296e54d4cecd252e6712be59a57e9b56f2166409ba8f89f29c620215d5",
         "gate.md": "048da40147682375795dbf99d0b12df9010e12a35146531ab68330f3aab4f7cc",
         "gate.html": "0d8b94b330034594a8b3fd0e00098e18e822bbe79b12306b7ac78222c359ba90"
+      },
+      "missingReviews": {
+        "read": [
+          "primary"
+        ],
+        "gate": [
+          "primary"
+        ]
       }
     },
     {
@@ -255,6 +318,12 @@
       "piecesSha256": {
         "article.md": "f6cd4592c101cb087c3d727c298a53a6ca6389855a446ed5bf4509fc6b63dca5",
         "article.html": "35c46db0f8b0174a69e1224740baf591480824a4ec6191fd034a75c72455378f"
+      },
+      "missingReviews": {
+        "article": [
+          "language",
+          "primary"
+        ]
       }
     },
     {
@@ -286,6 +355,11 @@
       "piecesSha256": {
         "article.md": "bfde5a8bc10a557967750b4bc0939ee011ff46512f51b053aeb56a59dc29131e",
         "article.html": "bde872286bd33e5144b91969801d45b58b990d4cfb714221e09be982b618d97b"
+      },
+      "missingReviews": {
+        "article": [
+          "primary"
+        ]
       }
     }
   ],
@@ -354,7 +428,6 @@
     "ℹ todo 0",
     "ℹ duration_ms 2934.21813"
   ],
-  "ci": "https://github.com/kujolang/publishing-house-factory/actions/runs/53096371668",
   "localAdvice": {
     "usage": {
       "prompt_eval_count": 1481,
@@ -370,5 +443,7 @@
     "attempt": 1,
     "cost": 0,
     "externalPublication": false
-  }
+  },
+  "previousRevision": "d7e068deaff88afcfed7360da4994846a5b6fd48",
+  "previousCI": "https://github.com/kujolang/publishing-house-factory/actions/runs/53096371668"
 }

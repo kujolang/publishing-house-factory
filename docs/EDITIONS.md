@@ -25,7 +25,7 @@ python3 src/factory.py verify NEW
 
 Use the second run ID for NEW. The fictional register changed from 42 to 24. Nine passages change. Eight retain their dependencies. The invitation and listening chapter can reuse four files when compiler, style, language, credit and block identities match. The entire book, navigation, script cues, review request and inventory are rebuilt. The original edition remains available. Check the [actual before and after text](qualification/correction.json).
 
-[Desktop desk](qualification/desk-1440.png) · [Mobile desk](qualification/desk-390.png) · [Reader exercise](qualification/reader-review.md)
+[Desktop desk](qualification/desk-1440.png) · [Mobile desk](qualification/desk-390.png) · [Reader exercise](qualification/reader-check.md)
 
 ## Bring your manuscript
 
@@ -59,6 +59,8 @@ The input folder preserves the source and manuscript. Phases record operator rec
 ## Review and recovery
 
 Use `feedback NEW feedback.json` through the factory CLI to record attributable local feedback. Supply the exact packageSha256, distinct reviewer and writer IDs, scope primary, adaptations or language, covered pieces, eight dimensions, findings and verdict pass, revise or blocked. Use [this sample](../examples/feedback.json) with real identifiers, judgments and evidence. Feedback is supplemental. A local ID is a self-declaration. The factory cannot authenticate a person. A disputed piece stays uncovered. Make a new edition to resolve findings. View prior findings beside the new passage. A changed passage requires rechecking even when the diff looks correct.
+
+The CLI, Floor and MCP show the missing reviews for each piece. Articles and chapters need a `primary` review. Other channels need `adaptations`. Translations and editions marked for language review also need a separate `language` pass. A later pass cannot clear a dispute on the same edition.
 
 Use `withdraw NEW SHA256 "Reason" --source register` to record a local withdrawal and affected blocks. This prevents new review or export of that edition. It cannot recall existing copies. Keep the archived run for evidence and start a fresh edition. Use `cancel RUN` to request a stop at the next safe boundary. An in-flight call may still consume usage. Inspect `reconcile RUN` before `resume RUN`. A matching immutable tool record can recover a lost receipt. An ambiguous record, stale lease or changed compiler requires inspection. Never delete a lease while the owner may be running. Exit code 1 covers a blocked, cancelled or invalid request. Argument errors use 2.
 
