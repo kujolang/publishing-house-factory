@@ -15,8 +15,14 @@ The five edition excerpts come from run 20270101-053309-27015678, package b9ffdf
 
 For Spanish review, the draft says “En Linden, 24 personas asistieron a una prueba piloto en una sola sucursal.” Flag any difference in scope or tone, or leave this judgment pending if you do not review Spanish.
 
+## Human comparison
+
+On 2027-01-01 the reader identified C in the [lettered exercise](reader-check.md) and explained that “every event” should refer to one event. The register supports one pilot at one branch. The [corrected post](report.md) retains both limits. C was a test passage, so no edition text needed changing.
+
+This response concerns the English comparison only. The reader supplied no Spanish judgment or individual approvals. The exercise does not change package feedback, VersionSeal or publication status.
+
 ## Calibration result
 
 The independent local [Copy Chief response](reader-model.json) flagged the alternate and also named the email subject, social post and book. Those three contain the same “24 people attended a pilot at one branch” span as the register. Its stated reason does not fit those passages. Only the alternate turns a single pilot into a claim about every event. The model judged the Spanish scope preserved. Independent human language review remains pending.
 
-The correction integration test requires the complete qualified phrase at every declared reuse. A separate test inserts the alternate as unmarked prose. Its bare number triggers a review flag. This rule does not understand the meaning of “every event.” The reviewer still needs to compare meaning and context. The calibration output has no authority in BluePencil or VersionSeal.
+The correction integration test requires the complete qualified phrase at every declared reuse. A separate test inserts the alternate as unmarked prose. Its bare number triggers a review flag. This rule does not understand the meaning of “every event.” The reader identified the change in meaning. The calibration output has no authority in BluePencil or VersionSeal.

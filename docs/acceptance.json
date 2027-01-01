@@ -10,7 +10,7 @@
     "observed": "All 19 prior tests retained in 47 passing tests. Retained c5859546… verified. Original brief reached the human pause with a live account.",
     "artifacts": {
       "docs/qualification/checks.json": "fb325f4c97b947568bbc7ba313ddab45ea2fc0d80ed1a2f43b0096dac15f64d8",
-      "docs/QUALIFICATION.md": "6951ea010650b6c41d020a9f8cd11d6e05b76c61eb75b369463afc8b23979a85",
+      "docs/QUALIFICATION.md": "acc6d83f40d7a62d0b16576cd1171879f0211fff68617f2e7c1b140eb9e90c7c",
       "docs/qualification/provider-receipts.json": "19d1203764453f419a03b536afec42c51f6d4f0de9c7f9dc968a79ca7a2292b8"
     },
     "skips": 0,
@@ -27,7 +27,7 @@
     "observed": "23 roles, 23 skills, 18 calibration cases, six operator tests, 11 workflows, 38 worker receipts and 46 record references validated.",
     "artifacts": {
       "docs/qualification/checks.json": "fb325f4c97b947568bbc7ba313ddab45ea2fc0d80ed1a2f43b0096dac15f64d8",
-      "docs/QUALIFICATION.md": "6951ea010650b6c41d020a9f8cd11d6e05b76c61eb75b369463afc8b23979a85"
+      "docs/QUALIFICATION.md": "acc6d83f40d7a62d0b16576cd1171879f0211fff68617f2e7c1b140eb9e90c7c"
     },
     "skips": 0,
     "limitation": "Extra fixture dependencies are separate from the default installation."
@@ -135,7 +135,7 @@
       "docs/qualification/illustrated.epub": "0d0b9dd4d0f6e0a58b4d7e6340f572886f3791838226125391a469dd71a0da7f"
     },
     "skips": 0,
-    "limitation": "Independent language judgment is open under 12. No claim of VideoOps renderer interoperability."
+    "limitation": "Spanish language review remains pending and visible. No claim of VideoOps renderer interoperability."
   },
   {
     "id": 9,
@@ -190,21 +190,21 @@
   {
     "id": 12,
     "expected": "Independent review, bounded revision, missing coverage and stale decisions behave correctly. Publication remains disabled.",
-    "status": "BLOCKED",
+    "status": "PASS",
     "scope": "Editorial review and exact-version feedback",
     "commit": "e29cb09e2c692f420cbcc66ca4ce474293b3f1f0",
     "command": "python3 -m unittest discover -s tests -p test_editions.py and independent reader exercise",
     "environment": "macOS x86_64, Python 3.10.5, Node 26.12.1, Kujo 1.12.0. Ubuntu CI 53096371668 for development tests and rollback.",
-    "observed": "Stale feedback, self-review and invalid verdicts rejected. Live Copy Chief requested two revisions. Local calibration found the alternate and three false positives. No publication or human approval.",
+    "observed": "Stale feedback, self-review and invalid verdicts rejected. Live Copy Chief requested two revisions. Local calibration found the alternate and three false positives. No publication or human approval. The human reader identified C and explained that one event had been generalized to every event. The Spanish article still reports both language and primary review missing.",
     "artifacts": {
       "docs/qualification/checks.json": "fb325f4c97b947568bbc7ba313ddab45ea2fc0d80ed1a2f43b0096dac15f64d8",
-      "docs/qualification/reader-review.md": "4b8916b82637b41b1727b9274261136bf6e96315a8fbc65c11c0f08ec1580517",
+      "docs/qualification/reader-review.md": "3c52e7679f1b34be4b0f99b5f6634872030d12dd03068b652684001d928b8f27",
       "docs/qualification/reader-model.json": "18ccdb06cf449c76802ba478d1b389efbfe67804a260015210afa37f7acc3d1d",
       "docs/qualification/provider-receipts.json": "19d1203764453f419a03b536afec42c51f6d4f0de9c7f9dc968a79ca7a2292b8",
       "docs/qualification/reader-check.md": "3333683924007c668518f41118ac345bd19a338586d7492f611018366d1cf917"
     },
     "skips": 0,
-    "limitation": "Independent human comparison and Spanish judgment pending. Do not substitute a model verdict."
+    "limitation": "Human comparison covered the English exercise only. Spanish fidelity remains unassessed by a person. No edition approved."
   },
   {
     "id": 13,
@@ -252,7 +252,7 @@
       "docs/qualification/checks.json": "fb325f4c97b947568bbc7ba313ddab45ea2fc0d80ed1a2f43b0096dac15f64d8",
       "docs/qualification/desk-1440.png": "6a9d9c96369c075568c05f1632a2d3af8d853b266fcb213d453fd228b6355c8f",
       "docs/qualification/desk-390.png": "d0d84c1b99b6569d41fb0874ebed66c5bcf9867c85de84ee0c5c9192e8a5c5ea",
-      "docs/QUALIFICATION.md": "6951ea010650b6c41d020a9f8cd11d6e05b76c61eb75b369463afc8b23979a85"
+      "docs/QUALIFICATION.md": "acc6d83f40d7a62d0b16576cd1171879f0211fff68617f2e7c1b140eb9e90c7c"
     },
     "skips": 0,
     "limitation": "See the installed inspection skill for query names. Replace NEW with a corrected public library run."
@@ -268,7 +268,7 @@
     "observed": "Clean setup and verification without model login. Old, new and old verifiers returned the same campaign digest on each host.",
     "artifacts": {
       "docs/qualification/checks.json": "fb325f4c97b947568bbc7ba313ddab45ea2fc0d80ed1a2f43b0096dac15f64d8",
-      "docs/QUALIFICATION.md": "6951ea010650b6c41d020a9f8cd11d6e05b76c61eb75b369463afc8b23979a85"
+      "docs/QUALIFICATION.md": "acc6d83f40d7a62d0b16576cd1171879f0211fff68617f2e7c1b140eb9e90c7c"
     },
     "skips": 0,
     "limitation": "Rollback uses separate installations. No archive migration or physical Windows testing."
@@ -297,10 +297,10 @@
     "commit": "e29cb09e2c692f420cbcc66ca4ce474293b3f1f0",
     "command": "npm run verify && npm run acceptance, then npm run qualify",
     "environment": "macOS x86_64, Python 3.10.5, Node 26.12.1, Kujo 1.12.0. Ubuntu CI 53096371668 for development tests and rollback.",
-    "observed": "Technical CI and offline validation passed. Qualification remains on hold for the human review dependency documented in row 12.",
+    "observed": "CI and offline validation passed. The English reader identified C. All 18 criteria support local draft workflows only.",
     "artifacts": {
       "docs/qualification/checks.json": "fb325f4c97b947568bbc7ba313ddab45ea2fc0d80ed1a2f43b0096dac15f64d8",
-      "docs/QUALIFICATION.md": "6951ea010650b6c41d020a9f8cd11d6e05b76c61eb75b369463afc8b23979a85",
+      "docs/QUALIFICATION.md": "acc6d83f40d7a62d0b16576cd1171879f0211fff68617f2e7c1b140eb9e90c7c",
       "docs/audits/edition-hardening.md": "816090cf2bdbe1454c4ab6117ef9614cc73a3744113235fb4cf558841d9bc7bc"
     },
     "skips": 0,
